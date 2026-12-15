@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#06081a;--surf:rgba(255,255,255,.045);--surf2:rgba(255,255,255,.07);--line:rgba(255,255,255,.1);--ink:#f2f4ff;--dim:#9aa3c7;--hit:#2fd1bd;--near:#ff8a6b;--star:#b9ccff;--r:20px}
+:root{color-scheme:dark;--bg:#06081a;--surf:rgba(255,255,255,.045);--surf2:rgba(255,255,255,.07);--line:rgba(255,255,255,.1);--ink:#f2f4ff;--dim:#9aa3c7;--hit:#2fd1bd;--near:#ff8a6b;--vnear:#ffd35c;--star:#b9ccff;--r:20px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{background:var(--bg)}
@@ -78,6 +78,7 @@ main{padding-top:8px;padding-bottom:56px}
 .guess h3 small{color:var(--dim);font-weight:500;font-size:13px;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--surf2)}
 .tile{border-radius:12px;padding:9px 4px;text-align:center;font-size:14px;line-height:1.25;background:var(--surf2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;min-height:60px;overflow-wrap:break-word}
 .tile.hit{background:linear-gradient(160deg,#3be0cb,#1fae9c);border-color:transparent;color:#042420}
+.tile.vnear{background:linear-gradient(160deg,#ffe07a,#f5bd3c);border-color:transparent;color:#2b1d02}
 .tile.near{background:linear-gradient(160deg,#ff9a7d,#f2704f);border-color:transparent;color:#2c0c04}
 .tile b{font-size:17px;line-height:1;margin-top:2px}
 .tile i{display:none;font-style:normal;font-size:12px;opacity:.7}
@@ -201,14 +202,17 @@ section.note>p{color:var(--dim);margin:0 0 16px}
         <div class="row"><button class="btn ghost" id="o-daily">Today's puzzle</button><button class="btn ghost" id="o-rand">Random puzzle</button></div>
       </div>
       <div id="o-end"></div>
-      <div class="legend"><span><i style="background:var(--hit)"></i>Match</span><span><i style="background:var(--near)"></i>Close</span><span>↑ answer is bigger, farther or found later</span></div>
+      <div class="legend"><span><i style="background:var(--hit)"></i>Match</span><span><i style="background:var(--vnear)"></i>Very close</span><span><i style="background:var(--near)"></i>Close</span><span>↑ answer is bigger, farther or found later</span></div>
       <form class="row" id="o-form" autocomplete="off">
         <div class="inp"><input id="o-in" placeholder="Type a planet, moon, asteroid…" aria-label="Your guess"><div class="sugg" id="o-sugg" hidden></div></div>
         <button class="btn" id="o-go">Guess</button>
       </form>
       <details class="key"><summary>How to read the tiles</summary><dl>
         <dt>Orbits</dt><dd>Once you match the parent body, the tile shows how far your guess orbits from it. The arrow says whether the answer orbits farther out or closer in.</dd>
-        <dt>Traits</dt><dd>Coral means you share at least one trait.</dd>
+        <dt>Size · From Sun</dt><dd>Yellow means within 25% of the answer. Orange means within twice or half.</dd>
+        <dt>Found</dt><dd>Yellow means within 10 years of the answer. Orange means within 30 years.</dd>
+        <dt>Type</dt><dd>Orange means a related type, such as a dwarf planet and another trans-Neptunian object.</dd>
+        <dt>Traits</dt><dd>Orange means you share at least one trait.</dd>
         <dt>Atmos</dt><dd>Has a real atmosphere, not just a trace of gas.</dd>
         <dt>Magnet</dt><dd>Makes its own global magnetic field.</dd>
         <dt>Rings</dt><dd>Has known rings.</dd>
@@ -553,10 +557,12 @@ const yv=o=>o.y<0?-3000:o.y;
 const KIN=[['TNO','Dwarf planet'],['TNO','Centaur'],['Centaur','Comet'],['Asteroid','Dwarf planet']];
 const kin=(a,b)=>KIN.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
 const lr=(g,t,span)=>1-Math.min(1,Math.abs(Math.log10(g/t))/span);
+// Number tiles: yellow when very close (within 25%, or 10 years), orange when close (within 2×, or 30 years)
 function num(g,t,yr){
   if(g===t)return['hit',''];
-  const close=yr?Math.abs(g-t)<=20:Math.max(g,t)/Math.min(g,t)<=1.25;
-  return[close?'near':'miss',g<t?'↑':'↓'];
+  const r=yr?Math.abs(g-t):Math.max(g,t)/Math.min(g,t);
+  const c=yr?(r<=10?'vnear':r<=30?'near':'miss'):(r<=1.25?'vnear':r<=2?'near':'miss');
+  return[c,g<t?'↑':'↓'];
 }
 function cellsFor(gi,ti){
   const g=O[gi],t=O[ti];
@@ -637,7 +643,7 @@ function renderObj(){
       <div class="row" style="margin-top:12px"><button class="btn" id="o-share">Copy result</button><button class="btn ghost" id="o-next">Play a random one</button><a class="btn ghost" href="${wikiUrl(t.n)}" target="_blank" rel="noopener">Read about ${esc(t.n)} on Wikipedia</a></div>
       <div class="toast" id="o-toast"></div></div>`;
     $('#o-share').onclick=()=>{
-      const grid=og.g.map(gi=>cellsFor(gi,og.t).map(c=>c.c==='hit'?'🟩':c.c==='near'?'🟧':'⬛').join('')).join('\n');
+      const grid=og.g.map(gi=>cellsFor(gi,og.t).map(c=>c.c==='hit'?'🟩':c.c==='vnear'?'🟨':c.c==='near'?'🟧':'⬛').join('')).join('\n');
       const txt=`Daily astronomy · object ${og.daily?KEY:'(random)'} · ${og.won?`found in ${og.g.length}/${MAXG}`:`not found · best guess ${bm}% match`}\n${grid}`;
       navigator.clipboard.writeText(txt).then(()=>$('#o-toast').textContent='Copied.',()=>$('#o-toast').textContent='Copy was blocked here.');
     };
