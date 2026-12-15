@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Astronomy</title>
+<meta name="claude:search" content="A daily astronomy trivia game with two modes. In Guess the object you name one of 73 solar system bodies, from planets and moons to asteroids, Kuiper belt worlds and comets, using Wordle-style tiles for type, parent body, size, distance from the Sun, discovery year and traits, with inline clues, a real spacecraft or telescope photo of each answer and a link to Wikipedia. In Year of discovery you type the year of five astronomy milestones, scored by how close you get, with full-screen animations for each result.">
+<meta name="description" content="A daily astronomy puzzle. Name the solar system object from Wordle-style clues, then guess the year of five astronomy discoveries.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#06081a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Astronomy">
+<meta property="og:description" content="A daily astronomy puzzle. Name the solar system object from Wordle-style clues, then guess the year of five astronomy discoveries.">
+<meta property="og:url" content="https://zachatalay89.github.io/daily-astronomy/">
+<meta property="og:image" content="https://zachatalay89.github.io/daily-astronomy/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06081a;--surf:rgba(255,255,255,.045);--surf2:rgba(255,255,255,.07);--line:rgba(255,255,255,.1);--ink:#f2f4ff;--dim:#9aa3c7;--hit:#2fd1bd;--near:#ff8a6b;--star:#b9ccff;--r:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--star);outline-offset:3px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+
+header{position:relative;overflow:hidden;padding-top:clamp(48px,9vw,96px);padding-bottom:28px;
+  background:linear-gradient(90deg,rgba(6,8,26,.72) 0%,rgba(6,8,26,.3) 50%,rgba(6,8,26,0) 100%),url(hero.jpg) center 35%/cover no-repeat,#070a20}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,26,0) 0%,rgba(6,8,26,.2) 55%,var(--bg) 100%);pointer-events:none}
+header svg.sky{display:none}
+header .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);margin-bottom:14px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hit);box-shadow:0 0 12px var(--hit)}
+header h1{font-size:clamp(40px,8vw,64px);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+header p{text-shadow:0 1px 12px rgba(0,0,0,.8)}
+header p{margin:12px 0 0;color:#c9cfee;max-width:48ch;font-size:17px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--dim);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pill b{color:var(--ink);font-weight:600}
+nav{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-width:100%}
+nav a{padding:10px 20px;border-radius:99px;color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+nav a[aria-current=page]{background:var(--ink);color:#0a0d24}
+.credit{position:absolute;right:max(5vw,16px);bottom:6px;z-index:1;font-size:9.5px;color:rgba(255,255,255,.38);text-decoration:none;max-width:calc(100% - 32px);text-align:right}.credit:hover{color:#fff}
+header{padding-bottom:36px}
+
+main{padding-top:8px;padding-bottom:56px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.4vw,32px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:10px 20px;border-radius:99px;border:0;background:var(--ink);color:#0a0d24;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn:disabled{opacity:.45;cursor:default}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:8px 0 18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+.inp{position:relative;flex:1 1 260px}
+.inp input{width:100%;min-height:52px;font-size:16px;padding:12px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25);transition:border-color .15s,box-shadow .15s}
+.inp input:focus{outline:none;border-color:var(--star);box-shadow:0 0 0 4px rgba(185,204,255,.15)}
+#o-go{min-height:52px;padding-inline:26px}
+.sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#12163a;border:1px solid var(--line);border-radius:16px;overflow:hidden;z-index:5;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.sugg button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:11px 18px;background:none;border:0;min-height:44px}
+.sugg button:hover,.sugg button.on{background:rgba(255,255,255,.08)}
+.sugg small{color:var(--dim)}
+.heads,.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.heads{font-size:12.5px;color:var(--dim);margin-top:22px;text-align:center;font-weight:500}
+.guess{margin-top:14px}
+.guess h3{font-size:16px;margin-bottom:8px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
+.guess h3 small{color:var(--dim);font-weight:500;font-size:13px;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--surf2)}
+.tile{border-radius:12px;padding:9px 4px;text-align:center;font-size:14px;line-height:1.25;background:var(--surf2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;min-height:60px;overflow-wrap:break-word}
+.tile.hit{background:linear-gradient(160deg,#3be0cb,#1fae9c);border-color:transparent;color:#042420}
+.tile.near{background:linear-gradient(160deg,#ff9a7d,#f2704f);border-color:transparent;color:#2c0c04}
+.tile b{font-size:17px;line-height:1;margin-top:2px}
+.tile i{display:none;font-style:normal;font-size:12px;opacity:.7}
+details.key{margin:16px 0 0;font-size:15px;color:var(--dim)}
+details.key summary{cursor:pointer;color:var(--ink);min-height:32px;font-weight:500}
+details.key dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.2)}
+details.key dt{color:var(--ink);font-weight:600}details.key dd{margin:0}
+@media(max-width:560px){.heads{display:none}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{font-size:13px;padding:6px 4px}.tile i{display:block}nav{display:flex}nav a{flex:1;justify-content:center;padding:10px 12px}}
+.clues{margin-top:18px;display:grid;gap:8px}
+.clue{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px}
+.clue span{color:var(--star);font-weight:600;margin-right:8px}
+.clue.inline{margin-top:14px;background:linear-gradient(90deg,rgba(185,204,255,.12),rgba(185,204,255,.03));border-color:rgba(185,204,255,.35)}
+.guess{scroll-margin:16px}
+.cluehint{margin:12px 0 0;font-size:14px;color:var(--dim)}
+@media(prefers-reduced-motion:no-preference){.clue.fresh{animation:cluein .6s cubic-bezier(.2,1.3,.4,1) both,clueglow 1.6s .2s ease-out both}
+@keyframes cluein{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+@keyframes clueglow{0%{box-shadow:0 0 0 0 rgba(185,204,255,.55)}100%{box-shadow:0 0 0 14px rgba(185,204,255,0)}}}
+.reveal{margin-top:22px;border-radius:18px;padding:22px;background:linear-gradient(160deg,rgba(185,204,255,.1),rgba(255,255,255,.03));border:1px solid var(--line)}
+.reveal h2{font-size:clamp(28px,4.4vw,38px)}
+#o-end .reveal{margin:4px 0 22px}
+.reveal.won{background:linear-gradient(160deg,rgba(47,209,189,.2),rgba(47,209,189,.04));border-color:rgba(47,209,189,.55);box-shadow:0 0 0 1px rgba(47,209,189,.12),0 10px 40px -12px rgba(47,209,189,.35)}
+.reveal.lost{background:linear-gradient(160deg,rgba(255,92,108,.18),rgba(255,92,108,.035));border-color:rgba(255,92,108,.5);box-shadow:0 0 0 1px rgba(255,92,108,.1),0 10px 40px -12px rgba(255,92,108,.3)}
+.outcome{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.outcome .status{margin:0}
+.badge{font-weight:700;font-size:13px;letter-spacing:.02em;padding:5px 11px;border-radius:999px}
+.won .badge{color:#062a26;background:var(--hit)}.lost .badge{color:#2a0609;background:#ff5c6c}
+.rv{display:flex;gap:22px;align-items:flex-start;margin-top:6px}.rvtext{flex:1;min-width:0}
+.objimg{margin:0;flex:0 0 clamp(180px,32%,260px)}
+.objimg img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#000;border-radius:14px;border:1px solid var(--line)}
+.objimg figcaption{margin-top:6px;font-size:9.5px;line-height:1.35;color:rgba(255,255,255,.38)}
+.objimg figcaption a{color:inherit;text-decoration:none}.objimg figcaption a:hover{color:#fff}
+.objimg .inote{display:block;font-size:12.5px;color:var(--dim);margin-bottom:4px;line-height:1.4}
+@media(max-width:560px){.rv{flex-direction:column}.objimg{flex-basis:auto;width:100%}}
+.reveal .stats{color:var(--dim);font-size:15px;margin:8px 0 12px}
+.reveal p{margin:8px 0}
+.status{color:var(--dim);font-size:15px;margin:4px 0 12px}
+.event{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.01em;font-size:clamp(24px,3.8vw,32px);line-height:1.2;margin:6px 0 20px}
+.yr{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.yr input{width:150px;min-height:56px;font-size:26px;font-weight:600;letter-spacing:.06em;text-align:center;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font-family:'Inter Tight',Inter,sans-serif}
+.yr input::placeholder{color:var(--dim);opacity:.6;letter-spacing:.02em}
+.yr input[aria-invalid=true]{border-color:var(--near)}
+.yhint{font-size:14px;color:var(--dim);margin:10px 0 0;min-height:20px}
+.yhint.err{color:var(--near)}
+.verdict{display:inline-flex;align-items:center;gap:10px;font-family:'Inter Tight',Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;padding:8px 18px;border-radius:99px;margin:2px 0 16px;border:1px solid}
+.verdict.v0{color:var(--hit);background:rgba(47,209,189,.14);border-color:rgba(47,209,189,.45)}
+.verdict.v1{color:var(--hit);background:rgba(47,209,189,.08);border-color:rgba(47,209,189,.3)}
+.verdict.v2{color:var(--near);background:rgba(255,138,107,.1);border-color:rgba(255,138,107,.35)}
+.verdict.v3{color:#ffd27a;background:rgba(255,210,122,.08);border-color:rgba(255,210,122,.3)}
+.verdict.v4{color:var(--dim);background:rgba(255,255,255,.05);border-color:var(--line)}
+.verdict .bars{display:inline-flex;gap:3px}
+.verdict .bars i{width:6px;height:16px;border-radius:2px;background:currentColor;opacity:.22}
+.verdict .bars i.on{opacity:1}
+#y-body{position:relative}
+.scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:50;cursor:pointer;touch-action:none}
+.scale .gap{position:absolute;bottom:6px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--near),var(--hit));opacity:.55}
+@media(prefers-reduced-motion:no-preference){
+.anim .verdict{animation:vpop .42s cubic-bezier(.2,1.6,.4,1) both}
+.anim .verdict .bars i.on{animation:vbar .18s both}
+.anim .verdict .bars i:nth-child(2){animation-delay:.12s}.anim .verdict .bars i:nth-child(3){animation-delay:.24s}.anim .verdict .bars i:nth-child(4){animation-delay:.36s}
+.anim .yrest{animation:vfade .35s .55s both}
+
+.anim .scale .a{animation:vdrop .45s .3s cubic-bezier(.2,1.4,.4,1) both}
+.anim .scale .gap{animation:vgrow .45s .3s ease-out both}
+@keyframes vpop{from{transform:scale(.6);opacity:0}}
+@keyframes vbar{from{opacity:.22;transform:scaleY(.4)}}
+@keyframes vfade{from{opacity:0;transform:translateY(6px)}}
+@keyframes vdrop{from{opacity:0;transform:translate(-50%,-18px)}}
+@keyframes vgrow{from{opacity:0;clip-path:inset(0 100% 0 0)}}
+}
+.scale{position:relative;height:56px;margin:20px 4px 6px;border-bottom:2px solid var(--line)}
+.scale .m{position:absolute;bottom:-2px;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap}
+.scale .m::after{content:"";display:block;margin:2px auto 0;width:3px;height:16px;border-radius:2px;background:currentColor}
+.scale .a{color:var(--hit);font-weight:600}.scale .g{color:var(--near);bottom:20px}
+.scale .g.near{bottom:-2px}.scale .g.near::after{height:10px;width:4px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:0 4px}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots i{width:32px;height:5px;border-radius:3px;background:var(--line)}
+.dots i.d{background:var(--star)}
+.sbar{height:16px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:18px 0 6px}
+.sbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b9ccff,#2fd1bd);box-shadow:0 0 14px rgba(47,209,189,.45);transition:width 1.1s .1s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.sbar i{transition:none}}
+.tl{list-style:none;padding:0;margin:16px 0 0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:4px 0 14px 20px}
+.tl li::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--star);box-shadow:0 0 0 4px var(--bg)}
+.tl b{font-family:'Inter Tight',Inter,sans-serif;margin-right:8px}
+.tl small{color:var(--dim)}
+.big{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:-.03em}
+section.note{margin-top:40px}
+section.note h2{font-size:26px;margin-bottom:6px}
+section.note>p{color:var(--dim);margin:0 0 16px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.notes div{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;color:#d3d8f2}
+.notes b{display:block;font-family:'Inter Tight',Inter,sans-serif;color:var(--ink);margin-bottom:4px}
+.notes em{font-style:normal;font-size:12px;color:var(--near);font-weight:600;padding:1px 8px;border-radius:99px;background:rgba(255,138,107,.12);margin-right:4px}
+.empty{color:var(--dim);font-size:15px}
+.toast{min-height:22px;font-size:14px;color:var(--hit);margin-top:6px}
+@media(prefers-reduced-motion:no-preference){.tile{animation:pop .35s both}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <svg class="sky" aria-hidden="true" id="sky"></svg>
+  <div class="wrap">
+    <div class="eyebrow" id="today"></div>
+    <h1>Daily Astronomy</h1>
+    <p>One object from our solar system to identify and five moments to date, every day. Each answer comes with something new to learn.</p>
+    <div class="meta" hidden><span class="pill">Streak <b id="streak">0</b></span><span class="pill">Facts learned <b id="nlearn">0</b></span></div>
+    <nav aria-label="Game modes">
+      <a href="#object" id="t-object">Guess the object</a>
+      <a href="#year" id="t-year">Year of discovery</a>
+    </nav>
+  </div>
+  <a class="credit" href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/" target="_blank" rel="noopener">Roman Space Telescope · Abell 3128 · NASA, Caltech/IPAC, STScI</a>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="panel" id="p-object">
+      <div class="row" style="justify-content:space-between">
+        <div class="status" id="o-status"></div>
+        <div class="row"><button class="btn ghost" id="o-daily">Today's puzzle</button><button class="btn ghost" id="o-rand">Random puzzle</button></div>
+      </div>
+      <div id="o-end"></div>
+      <div class="legend"><span><i style="background:var(--hit)"></i>Match</span><span><i style="background:var(--near)"></i>Close</span><span>↑ answer is bigger, farther or found later</span></div>
+      <form class="row" id="o-form" autocomplete="off">
+        <div class="inp"><input id="o-in" placeholder="Type a planet, moon, asteroid…" aria-label="Your guess"><div class="sugg" id="o-sugg" hidden></div></div>
+        <button class="btn" id="o-go">Guess</button>
+      </form>
+      <details class="key"><summary>How to read the tiles</summary><dl>
+        <dt>Orbits</dt><dd>Once you match the parent body, the tile shows how far your guess orbits from it. The arrow says whether the answer orbits farther out or closer in.</dd>
+        <dt>Traits</dt><dd>Coral means you share at least one trait.</dd>
+        <dt>Atmos</dt><dd>Has a real atmosphere, not just a trace of gas.</dd>
+        <dt>Magnet</dt><dd>Makes its own global magnetic field.</dd>
+        <dt>Rings</dt><dd>Has known rings.</dd>
+        <dt>Moons</dt><dd>Has moons of its own.</dd>
+        <dt>Ocean</dt><dd>Has a liquid-water ocean: on the surface (Earth) or hidden under ice, with strong evidence. Several other worlds are candidates.</dd>
+        <dt>Active</dt><dd>Eruptions seen today: volcanoes, geysers or plumes.</dd>
+        <dt>Retro</dt><dd>Orbits backwards (retrograde).</dd>
+        <dt>Sample</dt><dd>Pieces of it have been brought back to Earth.</dd>
+        <dt>TNO</dt><dd>Trans-Neptunian object: anything orbiting beyond Neptune that isn’t an official dwarf planet.</dd>
+        <dt>Match %</dt><dd>How much a guess has in common with the answer. If you run out of guesses, you see how close your best one came.</dd>
+      </dl></details>
+      <div class="heads"><span>Type</span><span>Orbits</span><span>Size</span><span>From Sun</span><span>Found</span><span>Traits</span></div>
+      <div id="o-rows"></div>
+      <div class="clues" id="o-clues"></div>
+    </div>
+
+    <div class="panel" id="p-year" hidden>
+      <div class="row" style="justify-content:space-between">
+        <div class="status" id="y-status"></div>
+        <div class="row"><button class="btn ghost" id="y-daily">Today's set</button><button class="btn ghost" id="y-rand">Random set</button></div>
+      </div>
+      <div id="y-body"></div>
+    </div>
+
+    <section class="note" hidden>
+      <h2>Your notebook</h2>
+      <p>Every answer you reveal is saved here. The ones you missed are marked for review.</p>
+      <div class="notes" id="notes"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+// Objects: n name, t type, o orbits, d mean diameter km, a distance from Sun (AU; moons use parent's), p distance from parent (km, moons only), y discovery year (-1 = known since antiquity), tr traits, c clues, f fact
+const O=[
+{n:'Mercury',t:'Planet',o:'Sun',d:4879,a:0.39,y:-1,tr:['Magnet'],c:['Its orbit is the most stretched-out of the eight planets.','From sunrise to sunrise takes about 176 Earth days here.'],f:'Mercury is the closest planet to the Sun but not the hottest. Venus is hotter because its thick atmosphere traps heat. Surprisingly, Mercury has its own magnetic field and Venus doesn’t.'},
+{n:'Venus',t:'Planet',o:'Sun',d:12104,a:0.72,y:-1,tr:['Atmos'],c:['It spins backwards compared with most planets.','Its surface is about 465 °C, hot enough to melt lead.'],f:'Venus takes 243 Earth days to spin once but only 225 days to orbit the Sun, so its day is longer than its year.'},
+{n:'Earth',t:'Planet',o:'Sun',d:12742,a:1.00,y:-1,tr:['Atmos','Magnet','Moons','Ocean','Active'],c:['It is the densest planet in the solar system.','It is the only planet whose English name doesn’t come from a Greek or Roman god.'],f:'Earth is the only place known to host life. About 71% of its surface is covered by ocean, and plate tectonics constantly recycles its crust.'},
+{n:'Mars',t:'Planet',o:'Sun',d:6779,a:1.52,y:-1,tr:['Atmos','Moons'],c:['It has Olympus Mons, the tallest volcano known in the solar system.','Its color comes from iron oxide (rust) in its dust.'],f:'Mars has two tiny moons, Phobos and Deimos. They may be captured asteroids or debris from an ancient impact.'},
+{n:'Jupiter',t:'Planet',o:'Sun',d:139820,a:5.20,y:-1,tr:['Atmos','Magnet','Rings','Moons'],c:['Its Great Red Spot is a storm wider than Earth.','It has the shortest day of any planet, under 10 hours.'],f:'Jupiter is more than twice as massive as all the other planets combined.'},
+{n:'Saturn',t:'Planet',o:'Sun',d:116460,a:9.54,y:-1,tr:['Atmos','Magnet','Rings','Moons'],c:['Its average density is lower than that of water.','Its rings are mostly water ice, from dust grains to house-sized chunks.'],f:'Saturn’s main rings span about 280,000 km but are typically only tens of meters thick.'},
+{n:'Uranus',t:'Planet',o:'Sun',d:50724,a:19.2,y:1781,tr:['Atmos','Magnet','Rings','Moons'],c:['Its axis is tipped by about 98°, so it rolls around its orbit on its side.','It was the first planet discovered with a telescope.'],f:'William Herschel at first thought Uranus was a comet. Because of its tilt, each pole gets about 42 years of continuous sunlight.'},
+{n:'Neptune',t:'Planet',o:'Sun',d:49244,a:30.1,y:1846,tr:['Atmos','Magnet','Rings','Moons'],c:['Its position was predicted with mathematics before anyone saw it.','It has the fastest winds measured in the solar system, over 2,000 km/h.'],f:'Urbain Le Verrier predicted Neptune from tugs on Uranus’s orbit. Johann Galle found it within about 1° of that spot on his first night of searching.'},
+
+{n:'The Moon',t:'Moon',o:'Earth',d:3474,a:1.00,p:384400,y:-1,tr:['Sample'],c:['It always shows the same face to its planet.','It drifts about 3.8 cm farther away every year.'],f:'The leading theory is that the Moon formed from debris thrown out when a Mars-sized body hit the young Earth.'},
+{n:'Phobos',t:'Moon',o:'Mars',d:22.5,a:1.52,p:9376,y:1877,tr:[],c:['It goes around its planet about three times a day.','It is slowly spiraling inward and may break up into a ring.'],f:'Asaph Hall found both moons of Mars in August 1877. Phobos’s largest crater, Stickney, is named after his wife Angeline Stickney.'},
+{n:'Deimos',t:'Moon',o:'Mars',d:12.4,a:1.52,p:23463,y:1877,tr:[],c:['It is the smaller of its planet’s two moons.','Its name means “dread” in Greek.'],f:'Deimos takes about 30 hours to orbit Mars, only a little longer than a Martian day.'},
+{n:'Metis',t:'Moon',o:'Jupiter',d:43,a:5.20,p:127690,y:1979,tr:[],c:['It is the innermost known moon of its planet.','It circles its planet faster than the planet spins.'],f:'Metis orbits Jupiter in about 7 hours, faster than Jupiter’s 10-hour day, so tides are slowly dragging it inward.'},
+
+{n:'Amalthea',t:'Moon',o:'Jupiter',d:167,a:5.20,p:181400,y:1892,tr:[],c:['It is one of the reddest objects in the solar system.','It was the last moon discovered by eye, without photography.'],f:'E. E. Barnard found Amalthea in 1892. Dust knocked off it helps feed Jupiter’s faint gossamer rings.'},
+{n:'Thebe',t:'Moon',o:'Jupiter',d:98,a:5.20,p:221900,y:1979,tr:[],c:['It is the outermost of its planet’s four small inner moons.','Dust knocked off it forms the outer part of a faint gossamer ring.'],f:'Thebe was discovered in Voyager 1 images in 1979. Its largest crater, Zethus, is about 40 km wide, close to half the moon’s own width.'},
+{n:'Io',t:'Moon',o:'Jupiter',d:3643,a:5.20,p:421700,y:1610,tr:['Active'],c:['It is the most volcanically active body known.','Tidal squeezing by its planet keeps its insides hot.'],f:'Linda Morabito, a navigation engineer, discovered Io’s volcanoes in Voyager 1 images in 1979.'},
+{n:'Europa',t:'Moon',o:'Jupiter',d:3122,a:5.20,p:671100,y:1610,tr:['Ocean'],c:['Its icy shell likely covers a global saltwater ocean.','Its surface is one of the smoothest in the solar system, crisscrossed by dark cracks.'],f:'Europa may hold about twice as much liquid water as all of Earth’s oceans. NASA’s Europa Clipper launched in 2024 to study it.'},
+{n:'Ganymede',t:'Moon',o:'Jupiter',d:5268,a:5.20,p:1070400,y:1610,tr:['Ocean','Magnet'],c:['It is the largest moon in the solar system.','It is the only moon known to have its own magnetic field.'],f:'Ganymede is wider than the planet Mercury but has only about half its mass.'},
+{n:'Callisto',t:'Moon',o:'Jupiter',d:4821,a:5.20,p:1882700,y:1610,tr:['Ocean'],c:['It is one of the most heavily cratered objects in the solar system.','It orbits outside its planet’s strongest radiation belts.'],f:'Callisto’s surface is billions of years old and shows almost no signs of geological activity.'},
+{n:'Himalia',t:'Moon',o:'Jupiter',d:140,a:5.20,p:11460000,y:1904,tr:[],c:['It is the largest of its planet’s many small outer moons.','It is thought to be a captured asteroid that leads a family of moons on similar orbits.'],f:'Himalia gives its name to the Himalia group, small moons that may all be pieces of one captured asteroid.'},
+
+{n:'Mimas',t:'Moon',o:'Saturn',d:396,a:9.54,p:185539,y:1789,tr:[],c:['A single crater, Herschel, is about a third as wide as the whole moon.','It is one of the smallest bodies known to be rounded by its own gravity.'],f:'Mimas’s gravity helps clear the Cassini Division, the largest gap in Saturn’s rings.'},
+{n:'Pan',t:'Moon',o:'Saturn',d:28,a:9.54,p:133584,y:1990,tr:[],c:['It orbits inside a gap in its planet’s main rings.','Ring material piled on its equator gives it a ravioli shape.'],f:'Pan keeps the Encke Gap in Saturn’s A ring clear. Mark Showalter found it in 1990 by studying ripples in old Voyager images.'},
+{n:'Prometheus',t:'Moon',o:'Saturn',d:86,a:9.54,p:139380,y:1980,tr:[],c:['It shepherds the inner edge of a narrow ring.','Each time it passes closest, its gravity pulls streamers out of the ring.'],f:'Prometheus and Pandora shepherd Saturn’s narrow F ring from either side. Both were found in Voyager 1 images in 1980.'},
+{n:'Pandora',t:'Moon',o:'Saturn',d:81,a:9.54,p:141720,y:1980,tr:[],c:['It shepherds the outer edge of a narrow, twisted ring.','It was found in spacecraft images alongside its partner shepherd moon.'],f:'Pandora is coated in fine dust that softens the look of its craters.'},
+{n:'Epimetheus',t:'Moon',o:'Saturn',d:116,a:9.54,p:151410,y:1966,tr:[],c:['It is the smaller of two moons that trade orbits.','It was first glimpsed in 1966 but mixed up with its partner for years.'],f:'Epimetheus and Janus were long thought to be one moon. Spacecraft observations around 1980 confirmed there are two.'},
+{n:'Janus',t:'Moon',o:'Saturn',d:179,a:9.54,p:151460,y:1966,tr:[],c:['It shares almost the same orbit with another moon.','Every four years it swaps places with its orbital partner.'],f:'Janus and Epimetheus orbit only about 50 km apart. Every four years they draw close, swap orbits and drift apart again without colliding.'},
+{n:'Enceladus',t:'Moon',o:'Saturn',d:504,a:9.54,p:237948,y:1789,tr:['Ocean','Active'],c:['Geysers at its south pole spray water ice into space.','It is one of the most reflective objects in the solar system.'],f:'Ice from Enceladus’s plumes feeds Saturn’s E ring. Cassini flew through the plumes and found salts and organic molecules.'},
+{n:'Tethys',t:'Moon',o:'Saturn',d:1062,a:9.54,p:294619,y:1684,tr:[],c:['Its density is close to that of pure water ice.','A giant canyon, Ithaca Chasma, stretches about three-quarters of the way around it.'],f:'Tethys shares its orbit with two tiny moons, Telesto and Calypso, which travel 60° ahead of it and 60° behind it.'},
+{n:'Dione',t:'Moon',o:'Saturn',d:1123,a:9.54,p:377396,y:1684,tr:[],c:['Bright, wispy streaks on one side turned out to be enormous ice cliffs.','Two small moons, Helene and Polydeuces, share its orbit.'],f:'Giovanni Cassini found Dione and Tethys in the same year, 1684. Dione is the denser of the two, with more rock inside.'},
+{n:'Rhea',t:'Moon',o:'Saturn',d:1527,a:9.54,p:527108,y:1672,tr:[],c:['It is the second-largest moon of its planet.','It is a cold, cratered ball made mostly of water ice.'],f:'Rhea was found by Giovanni Cassini, who discovered four of Saturn’s moons.'},
+{n:'Titan',t:'Moon',o:'Saturn',d:5150,a:9.54,p:1221870,y:1655,tr:['Ocean','Atmos'],c:['It has lakes and seas of liquid methane and ethane.','It is the only moon with a thick atmosphere.'],f:'The Huygens probe landed on Titan in 2005, the most distant landing ever made. NASA’s Dragonfly rotorcraft is planned to fly there.'},
+{n:'Hyperion',t:'Moon',o:'Saturn',d:270,a:9.54,p:1481010,y:1848,tr:[],c:['It looks like a lumpy sponge full of deep craters.','It tumbles chaotically instead of spinning steadily.'],f:'Hyperion was the first non-round moon ever discovered. Its low density means it is probably very porous.'},
+{n:'Iapetus',t:'Moon',o:'Saturn',d:1469,a:9.54,p:3560820,y:1671,tr:[],c:['One hemisphere is as dark as coal, the other as bright as snow.','A ridge runs around its equator, making it look like a walnut.'],f:'Giovanni Cassini noticed Iapetus disappeared on one side of Saturn and correctly guessed that one half is much darker than the other.'},
+{n:'Phoebe',t:'Moon',o:'Saturn',d:213,a:9.54,p:12952000,y:1899,tr:['Retro'],c:['It orbits its planet backwards, far beyond the main moons.','It was the first moon discovered in photographs.'],f:'Phoebe is probably a captured object from the outer solar system. Dust knocked off it forms an enormous, faint ring around Saturn.'},
+
+
+{n:'Miranda',t:'Moon',o:'Uranus',d:472,a:19.2,p:129390,y:1948,tr:[],c:['Its surface is a patchwork of wildly different terrains.','It has Verona Rupes, possibly the tallest cliff in the solar system.'],f:'Verona Rupes may be about 20 km high. Gerard Kuiper found Miranda in 1948.'},
+{n:'Ariel',t:'Moon',o:'Uranus',d:1158,a:19.2,p:191020,y:1851,tr:[],c:['It has the brightest, youngest-looking surface of its planet’s large moons.','Long canyons cross it, possibly cracked open as its interior froze and expanded.'],f:'William Lassell discovered Ariel and Umbriel on the same night in 1851. Voyager 2 is the only spacecraft to have seen them up close.'},
+{n:'Umbriel',t:'Moon',o:'Uranus',d:1169,a:19.2,p:266000,y:1851,tr:[],c:['It is the darkest of its planet’s large moons.','A mysterious bright ring sits on the floor of a crater called Wunda.'],f:'Umbriel is named after a gloomy spirit in Alexander Pope’s poem The Rape of the Lock. Its old, dark surface has barely changed in billions of years.'},
+{n:'Titania',t:'Moon',o:'Uranus',d:1577,a:19.2,p:435910,y:1787,tr:[],c:['It is the largest moon of its planet.','Its planet’s moons are named after characters from Shakespeare and Alexander Pope.'],f:'William Herschel found Titania and Oberon in 1787, six years after he discovered their planet.'},
+{n:'Oberon',t:'Moon',o:'Uranus',d:1523,a:19.2,p:583520,y:1787,tr:[],c:['It is the outermost of its planet’s five large moons.','It is named after the king of the fairies in A Midsummer Night’s Dream.'],f:'Oberon is heavily cratered, and some of its craters have dark floors.'},
+{n:'Puck',t:'Moon',o:'Uranus',d:162,a:19.2,p:86004,y:1985,tr:[],c:['It is the largest of its planet’s small inner moons.','It is named after the mischievous sprite in A Midsummer Night’s Dream.'],f:'Voyager 2 discovered Puck on 30 December 1985, less than a month before its closest approach to Uranus.'},
+{n:'Sycorax',t:'Moon',o:'Uranus',d:157,a:19.2,p:12179000,y:1997,tr:['Retro'],c:['It orbits its planet backwards, millions of kilometers out.','It is reddish and was probably captured rather than formed in place.'],f:'Sycorax and Caliban were found with a ground-based telescope in 1997. They were the first irregular moons found around Uranus.'},
+
+{n:'Despina',t:'Moon',o:'Neptune',d:156,a:30.1,p:52526,y:1989,tr:[],c:['It orbits just inside one of its planet’s faint rings.','It is named after a nymph, the daughter of Poseidon and Demeter.'],f:'Despina is one of six small inner moons Voyager 2 found close to Neptune in 1989. It may help hold the Le Verrier ring in place.'},
+{n:'Galatea',t:'Moon',o:'Neptune',d:176,a:30.1,p:61953,y:1989,tr:[],c:['It helps hold clumpy arcs in place in its planet’s outermost ring.','It was discovered by a spacecraft flying past.'],f:'Galatea’s gravity helps keep the strange arcs in Neptune’s Adams ring from spreading out into a full ring.'},
+{n:'Proteus',t:'Moon',o:'Neptune',d:420,a:30.1,p:117647,y:1989,tr:[],c:['It is one of the largest moons that isn’t round.','It is so dark and close to its planet that telescopes missed it and a passing spacecraft found it.'],f:'Voyager 2 found Proteus in 1989. It is bigger than Nereid, which was found 40 years earlier, but is hidden in Neptune’s glare.'},
+{n:'Triton',t:'Moon',o:'Neptune',d:2707,a:30.1,p:354759,y:1846,tr:['Active','Atmos','Retro'],c:['It orbits its planet backwards.','Voyager 2 saw plumes of nitrogen gas erupting from it.'],f:'Triton’s backwards orbit suggests it was a Kuiper belt object captured by Neptune. William Lassell found it just 17 days after Neptune itself.'},
+{n:'Nereid',t:'Moon',o:'Neptune',d:357,a:30.1,p:5513400,y:1949,tr:[],c:['Its orbit is one of the most stretched-out of any moon.','Its distance from its planet changes by a factor of about seven over one orbit.'],f:'Gerard Kuiper discovered Nereid in 1949, one year after he found Miranda.'},
+
+
+{n:'Charon',t:'Moon',o:'Pluto',d:1212,a:39.5,p:19591,y:1978,tr:[],c:['It is about half as wide as the body it orbits.','Its north pole has a reddish cap nicknamed Mordor.'],f:'Charon and Pluto are tidally locked to each other, so each always shows the other the same face.'},
+{n:'Styx',t:'Moon',o:'Pluto',d:11,a:39.5,p:42656,y:2012,tr:[],c:['It is the smallest known moon of its system.','It is named after the river of the underworld.'],f:'Styx was the last of Pluto’s five moons to be found, in Hubble images taken in 2012 to look for hazards before New Horizons arrived.'},
+{n:'Nix',t:'Moon',o:'Pluto',d:40,a:39.5,p:48694,y:2005,tr:[],c:['It was found by Hubble while scientists prepared for a spacecraft visit.','It is named after the Greek goddess of night.'],f:'Nix and Hydra were found together in Hubble images in 2005. Their initials, N and H, are a nod to New Horizons.'},
+{n:'Kerberos',t:'Moon',o:'Pluto',d:12,a:39.5,p:57783,y:2011,tr:[],c:['It is one of its system’s four tiny outer moons.','It looks like two lobes stuck together.'],f:'Kerberos was found in Hubble images in 2011. It is named after the three-headed dog that guards the underworld.'},
+{n:'Hydra',t:'Moon',o:'Pluto',d:41,a:39.5,p:64738,y:2005,tr:[],c:['It is the outermost known moon of its system.','Its surface is mostly very clean water ice.'],f:'Hydra spins about once every 10 hours, very fast for a moon. It was discovered on the same Hubble images as Nix.'},
+
+{n:'Ceres',t:'Dwarf planet',o:'Sun',d:939,a:2.77,y:1801,tr:[],c:['It is the largest object in the asteroid belt.','For about 50 years after its discovery it was counted as a planet.'],f:'Ceres holds about a quarter of the asteroid belt’s mass. NASA’s Dawn found bright salt deposits in its Occator crater.'},
+{n:'Pallas',t:'Asteroid',o:'Sun',d:512,a:2.77,y:1802,tr:[],c:['It was the second asteroid ever found.','Its orbit is tilted about 35° to the plane of the planets.'],f:'Heinrich Olbers found Pallas in 1802 while tracking Ceres. Its steep tilt makes it hard for a spacecraft to reach.'},
+{n:'Vesta',t:'Asteroid',o:'Sun',d:525,a:2.36,y:1807,tr:[],c:['It is the brightest asteroid in Earth’s sky and can sometimes be seen without a telescope.','The Rheasilvia impact basin near its south pole has a central peak about 20 km high.'],f:'A whole family of meteorites found on Earth, the HED meteorites, is thought to be pieces of Vesta.'},
+{n:'Psyche',t:'Asteroid',o:'Sun',d:222,a:2.92,y:1852,tr:[],c:['It may be made largely of metal.','A NASA spacecraft with the same name launched in 2023 and is due to arrive in 2029.'],f:'Psyche may be part of the metal core of an early planet building block that lost its rocky outer layers.'},
+{n:'Bennu',t:'Asteroid',o:'Sun',d:0.49,a:1.13,y:1999,tr:['Sample'],c:['A spacecraft brought a sample of it to Earth in 2023.','It is a loose rubble pile shaped like a spinning top.'],f:'OSIRIS-REx returned about 120 g of Bennu. The sample contains amino acids and minerals that formed in water.'},
+{n:'Ryugu',t:'Asteroid',o:'Sun',d:0.9,a:1.19,y:1999,tr:['Sample'],c:['A Japanese spacecraft brought a sample of it to Earth in 2020.','It is a rubble pile shaped like a spinning top.'],f:'Hayabusa2 delivered about 5.4 g of Ryugu to Earth. It also fired a projectile to make an artificial crater.'},
+{n:'Apophis',t:'Asteroid',o:'Sun',d:0.34,a:0.92,y:2004,tr:[],c:['Soon after its discovery it seemed to have a small chance of hitting Earth.','On 13 April 2029 it will pass closer to Earth than some satellites.'],f:'Apophis will pass about 32,000 km from Earth in 2029 and will be visible without a telescope from some places. It will not hit us.'},
+{n:'Didymos',t:'Asteroid',o:'Sun',d:0.78,a:1.64,y:1996,tr:['Moons'],c:['A spacecraft was deliberately crashed into its small moon.','Its name means “twin” in Greek.'],f:'Didymos and its moon form a binary asteroid. That let NASA’s DART mission measure its impact by timing the moon’s orbit.'},
+{n:'Dimorphos',t:'Moon',o:'Didymos',d:0.17,a:1.64,p:1.19,y:2003,tr:[],c:['A spacecraft deliberately crashed into it in 2022.','It circles a slightly larger asteroid about every 12 hours.'],f:'NASA’s DART impact shortened Dimorphos’s orbit by about 33 minutes. It was the first test of moving an asteroid on purpose.'},
+
+{n:'Chariklo',t:'Centaur',o:'Sun',d:250,a:15.8,y:1997,tr:['Rings'],c:['It orbits between Saturn and Uranus.','It was the first small body found to have rings.'],f:'Chariklo’s two thin rings were found in 2013 when it passed in front of a star and the starlight blinked twice on each side.'},
+{n:'Pluto',t:'Dwarf planet',o:'Sun',d:2377,a:39.5,y:1930,tr:['Atmos','Moons'],c:['It has a large heart-shaped bright region called Tombaugh Regio.','It was counted as a planet from 1930 to 2006.'],f:'Clyde Tombaugh found Pluto by flipping between photographic plates taken nights apart. New Horizons flew past it in 2015.'},
+{n:'Orcus',t:'TNO',o:'Sun',d:910,a:39.4,y:2004,tr:['Moons'],c:['Its orbit is locked to Neptune’s, like Pluto’s, but it is always on the opposite side.','Its large moon is named Vanth.'],f:'Orcus is nicknamed the anti-Pluto: about the same orbit size and tilt, but always on the opposite side of the Sun.'},
+{n:'Haumea',t:'Dwarf planet',o:'Sun',d:1600,a:43.1,y:2005,tr:['Rings','Moons'],c:['It spins once every four hours, which stretches it into an egg shape.','It was the first object beyond Neptune found to have a ring.'],f:'Haumea is the fastest-spinning large object in the solar system. Two teams disputed which of them discovered it first.'},
+{n:'Quaoar',t:'TNO',o:'Sun',d:1110,a:43.7,y:2002,tr:['Rings','Moons'],c:['Its ring orbits far beyond the distance where rings are supposed to survive.','It is named after a creator force of the Tongva people of the Los Angeles area.'],f:'Quaoar’s ring, announced in 2023, sits about seven times its own radius away. Theory says material that far out should clump into a moon.'},
+{n:'Arrokoth',t:'TNO',o:'Sun',d:36,a:44.6,y:2014,tr:[],c:['It looks like two flattened lobes stuck together.','It is the most distant object any spacecraft has flown past.'],f:'New Horizons flew past Arrokoth on 1 January 2019. Hubble found it while searching for a target to visit after Pluto.'},
+{n:'Makemake',t:'Dwarf planet',o:'Sun',d:1430,a:45.4,y:2005,tr:['Moons'],c:['It was spotted shortly after Easter, which inspired its name.','It is named after the creator god of the Rapa Nui people of Easter Island.'],f:'Makemake is one of the brightest objects in the Kuiper belt. A small, dark moon was found orbiting it in 2016.'},
+{n:'Gonggong',t:'TNO',o:'Sun',d:1230,a:67.5,y:2007,tr:['Moons'],c:['It was nicknamed Snow White before it got its official name.','It is named after a red-haired Chinese water god.'],f:'Gonggong is one of the largest bodies beyond Neptune and is very red, probably from ices changed by radiation.'},
+{n:'Eris',t:'Dwarf planet',o:'Sun',d:2326,a:67.7,y:2005,tr:['Moons'],c:['Its discovery set off the debate that led to the 2006 definition of a planet.','It is slightly smaller than Pluto but more massive.'],f:'Eris is about 27% more massive than Pluto. Its moon is named Dysnomia.'},
+{n:'Sedna',t:'TNO',o:'Sun',d:995,a:506,y:2003,tr:[],c:['One trip around the Sun takes it more than 10,000 years.','It is one of the reddest objects in the solar system.'],f:'Sedna never comes closer than about 76 AU from the Sun, beyond Neptune’s pull. It may belong to the inner edge of the Oort cloud.'},
+
+{n:'Comet 67P',t:'Comet',o:'Sun',d:4,a:3.46,y:1969,tr:[],c:['A spacecraft orbited it for two years and dropped a lander on it.','It is shaped like a rubber duck.'],f:'ESA’s Rosetta orbited Comet 67P/Churyumov–Gerasimenko from 2014 to 2016, and its Philae lander made the first landing on a comet.'},
+{n:'Halley’s Comet',t:'Comet',o:'Sun',d:11,a:17.8,y:-1,tr:['Retro'],c:['It comes back roughly every 75 to 76 years.','Its next pass through the inner solar system is in 2061.'],f:'Edmond Halley realized the comets of 1531, 1607 and 1682 were one object and predicted its return in 1758. It came back on schedule.'},
+{n:'Hale-Bopp',t:'Comet',o:'Sun',d:60,a:186,y:1995,tr:[],c:['It stayed visible to the naked eye for a record 18 months.','It last passed the Sun in 1997 and won’t be back for over 2,000 years.'],f:'Alan Hale and Thomas Bopp found it independently on the same night in July 1995. Its large nucleus made it unusually bright.'},
+{n:'Comet NEOWISE',t:'Comet',o:'Sun',d:5,a:360,y:2020,tr:[],c:['A space telescope that hunts near-Earth objects found it in 2020.','It gave the Northern Hemisphere its best naked-eye comet in decades.'],f:'Comet NEOWISE is a long-period comet from the far outer solar system. It will not return for roughly 6,800 years.'}
+];
+// Wikipedia article titles where they differ from the display name
+const WIKI={'Mercury':'Mercury (planet)','The Moon':'Moon','Ceres':'Ceres (dwarf planet)','Eris':'Eris (dwarf planet)','Pallas':'2 Pallas','Vesta':'4 Vesta','Psyche':'16 Psyche','Bennu':'101955 Bennu','Ryugu':'162173 Ryugu','Apophis':'99942 Apophis','Didymos':'65803 Didymos','Chariklo':'10199 Chariklo','Orcus':'90482 Orcus','Quaoar':'50000 Quaoar','Gonggong':'225088 Gonggong','Sedna':'90377 Sedna','Comet 67P':'67P/Churyumov–Gerasimenko','Halley’s Comet':"Halley's Comet",'Hale-Bopp':'Comet Hale–Bopp','Comet NEOWISE':'C/2020 F3 (NEOWISE)'};
+for(const k of['Metis','Thebe','Pan','Prometheus','Pandora','Epimetheus','Janus','Puck','Sycorax','Despina','Galatea','Styx','Kerberos','Phobos','Deimos','Amalthea','Io','Europa','Ganymede','Callisto','Himalia','Mimas','Tethys','Dione','Rhea','Titan','Hyperion','Iapetus','Phoebe','Miranda','Ariel','Titania','Oberon','Proteus','Triton','Nereid','Charon','Nix','Hydra'])WIKI[k]=k+' (moon)';
+const IMG={"Mercury":["mercury","NASA/JHUAPL/Carnegie Institution of Washington","Public domain","Mercury_in_true_color.jpg",""],"Venus":["venus","NASA/JPL-Caltech","Public domain","Venus_from_Mariner_10.jpg",""],"Earth":["earth","EUMETSAT","Credit required","Meteosat-12-fci-march-equinox-2025-noon.jpg",""],"Mars":["mars","CU/LASP EMM/EXI; processed by Kevin M. Gill","CC BY 2.0","Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",""],"Jupiter":["jupiter","NASA/STSCI (S.T.A.R.S)","Public domain","Jupiter_OPAL_2024.png",""],"Saturn":["saturn","NASA / JPL-Caltech / SSI / color composite by Gordan Ugarkovic","Public domain","Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png",""],"Uranus":["uranus","NASA/Voyager 2; processed by Ardenau4","CC0","Uranus_Voyager2_color_calibrated.png",""],"Neptune":["neptune","NASA / Voyager 2 / PDS / OPUS / Ardenau4","CC0","Neptune_Voyager2_color_calibrated.png",""],"The Moon":["the-moon","Gregory H. Revera","CC BY-SA 3.0","FullMoon2010.jpg",""],"Phobos":["phobos","NASA / JPL-Caltech / University of Arizona","Public domain","Phobos_colour_2008.jpg",""],"Deimos":["deimos","NASA/JPL/University of Arizona","Public domain","NASA-Deimos-MarsMoon-20090221.jpg",""],"Metis":["metis","NASA/JPL","Public domain","Metis.jpg","This blurry view is the best image any spacecraft has taken."],"Amalthea":["amalthea","NASA / JPL","Public domain","Amalthea_PIA02532.png",""],"Thebe":["thebe","NASA/JPL","Public domain","Thebe.jpg","This blurry view is the best image any spacecraft has taken."],"Io":["io","NASA/JPL/Galileo","Public domain","Io_highest_resolution_natural_color.png",""],"Europa":["europa","NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill","CC BY 2.0","Europa_-_Perijove_45_(cropped).png",""],"Ganymede":["ganymede","NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill","CC BY 2.0","Ganymede_-_Perijove_34_Composite.png",""],"Callisto":["callisto","NASA/Voyager 2; processed by zelario12","CC BY-SA 2.0","Callisto_VGR2_C2060635_OGB.png",""],"Himalia":["himalia","NASA/JPL/University of Arizona","Public domain","Himalia.png","This blurry view is the best image any spacecraft has taken."],"Mimas":["mimas","NASA / JPL / Space Science Institute","Public domain","Mimas_Masked.jpg",""],"Pan":["pan","NASA/JPL-Caltech/Space Science Institute","Public domain","Pan_color_PIA21449.png",""],"Prometheus":["prometheus","NASA / JPL / Space Science Institute","Public domain","Prometheus_12-26-09b.jpg",""],"Pandora":["pandora","NASA/JPL-Caltech/Space Science Institute","Public domain","PIA21055_-_Pandora_Up_Close.jpg",""],"Epimetheus":["epimetheus","NASA/JPL/Space Science Institute","Public domain","PIA09813_Epimetheus_S._polar_region.jpg",""],"Janus":["janus","NASA / Jet Propulsion Laboratory / Space Science Institute","Public domain","PIA12714_Janus_crop.jpg",""],"Enceladus":["enceladus","NASA/JPL","Public domain","PIA17202_-_Approaching_Enceladus.jpg",""],"Tethys":["tethys","NASA / JPL-Caltech / SSI / Gordan Ugarkovic","Public domain","Global_view_of_Tethys_from_Cassini.jpg",""],"Dione":["dione","NASA/JPL/Cassini","Public domain","Dione_in_natural_light.jpg",""],"Rhea":["rhea","NASA/JPL/Space Science Institute","Public domain","PIA07763_Rhea_full_globe5.jpg",""],"Titan":["titan","NASA/JPL-Caltech/SSI/Kevin M. Gill","CC BY 2.0","Titan_in_true_color_by_Kevin_M._Gill.jpg",""],"Hyperion":["hyperion","NASA / JPL / SSI / Gordan Ugarkovic","Public domain","Hyperion_true.jpg",""],"Iapetus":["iapetus","NASA/JPL/SSI; processed by Anonymsiy","Public domain","Iapetus_as_seen_by_Cassini_True_Color.png",""],"Phoebe":["phoebe","NASA/JPL/Space Science Institute","Public domain","Phoebe_cassini_full.jpg",""],"Miranda":["miranda","NASA/Voyager 2; processed by zelario12","CC BY-SA 2.0","Miranda_mosaic_in_color_-_Voyager_2.png",""],"Ariel":["ariel","NASA/JPL-Caltech; processed by Kevin M. Gill","CC BY 2.0","Ariel_in_monochrome.jpg",""],"Umbriel":["umbriel","NASA / Jet Propulsion Lab","Public domain","PIA00040_Umbrielx2.47.jpg",""],"Titania":["titania","NASA/Voyager 2; processed by zelario12","CC BY-SA 2.0","Titania_VGR2_C2684315.png",""],"Oberon":["oberon","NASA/JPL-Caltech; processed by Kevin M. Gill","CC BY 2.0","Oberon_in_true_color_by_Kevin_M._Gill.jpg",""],"Puck":["puck","NASA/Voyager 2","Public domain","Puck,_moon_of_Uranus_(1986).png","This blurry view is the best image any spacecraft has taken."],"Sycorax":["sycorax","JJ Kavelaars (CFHT/CADC); processed by Nrco0e","CC BY 4.0","Sycorax_CFHT_2001-08-24_crop.gif","Seen only from Earth: it is one of these faint dots."],"Despina":["despina","NASA/Voyager 2; Calvin J. Hamilton","Public domain","Despina.jpg","This blurry view is the best image any spacecraft has taken."],"Galatea":["galatea","NASA/Voyager 2","Public domain","Galatea_moon.jpg","This blurry view is the best image any spacecraft has taken."],"Proteus":["proteus","NASA/Voyager 2","Public domain","Proteus_(Voyager_2).jpg",""],"Triton":["triton","Michael T. Bland, U.S. Geological Survey (USGS)","CC BY 4.0","Triton-usgs23-with-frame.jpg",""],"Nereid":["nereid","NASA/JPL","Public domain","Nereid-Voyager2.jpg","This blurry view is the best image any spacecraft has taken."],"Charon":["charon","NASA/JHUAPL/SwRI/Alex Parker","Public domain","Charon_in_True_Color_-_High-Res.png",""],"Styx":["styx","NASA/JHUAPL/SwRI","Public domain","Styx_(moon).jpg","This blurry view is the best image any spacecraft has taken."],"Nix":["nix","NASA/JHU-APL/SwRI/Roman Tkachenko","Public domain","Nix_best_view.jpg",""],"Kerberos":["kerberos","NASA/JHUAPL/SwRI","Public domain","Kerberos_(moon).jpg","This blurry view is the best image any spacecraft has taken."],"Hydra":["hydra","NASA/JHU-APL/SwRI/Roman Tkachenko","Public domain","Hydra_reprocessed.png",""],"Ceres":["ceres","NASA/JPL/Dawn; processed by Justin Cowart","Public domain","Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg",""],"Pallas":["pallas","ESO/Vernazza et al.","CC BY 4.0","Potw1749a_Pallas_crop.png","No spacecraft has visited it. This telescope view is among the best there is."],"Vesta":["vesta","NASA / JPL / MPS / DLR / IDA / Björn Jónsson","Public domain","Vesta_in_natural_color.jpg",""],"Psyche":["psyche","ESO/Vernazza et al./MISTRAL algorithm (ONERA/CNRS)","CC BY 4.0","Psyche_VLT.png","NASA’s Psyche spacecraft arrives in 2029. Until then, this telescope view is among the best there is."],"Bennu":["bennu","NASA/Goddard/University of Arizona","Public domain","Bennu_mosaic_OSIRIS-REx_(square).png",""],"Ryugu":["ryugu","JAXA/ISAS; processed by Anonymsiy and Nrco0e","CC BY 4.0","162173_Ryugu_brightened.png",""],"Apophis":["apophis","NASA/JPL-Caltech and NSF/AUI/GBO","Public domain","PIA24168-Asteroid-99942Apophis-RadarImages-20210326.jpg","Radar images from Earth. No spacecraft has visited it yet."],"Didymos":["didymos","ESA/Hera","CC BY 4.0","Didymos_Hera_1.png",""],"Dimorphos":["dimorphos","NASA/Johns Hopkins APL","Public domain","Dimorphos_high_res_image.jpg",""],"Chariklo":["chariklo","Hubble/Bruno Sicardy","Public domain","10199_Chariklo_Hubble.jpg","No spacecraft has visited it. To Hubble it is a single point of light."],"Pluto":["pluto","NASA/JHUAPL/SwRI/Alex Parker","Public domain","Pluto_in_True_Color_-_High-Res.png",""],"Orcus":["orcus","Hubble/Michael E. Brown; processed by Nrco0e","Public domain","Orcus-Vanth_discovery_brightened.png","No spacecraft has visited it. Even the best telescopes see little more than a dot."],"Haumea":["haumea","Hubble Space Telescope; processed by Renerpho","Public domain","Haumea_Hubble.png","No spacecraft has visited it. Even the best telescopes see little more than a dot."],"Quaoar":["quaoar","NASA/ESA/CSA JWST; processed by JosephTheDalmatian","CC0","Quaoar_as_taken_by_NIRCam.png","No spacecraft has visited it. Even the best telescopes see little more than a dot."],"Arrokoth":["arrokoth","NASA/JHUAPL/SwRI/Roman Tkachenko","Public domain","Reworked_composite_image_of_Arrokoth.png",""],"Makemake":["makemake","NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute)","CC BY 4.0","Makemake_and_its_moon.jpg","No spacecraft has visited it. Even the best telescopes see little more than a dot."],"Gonggong":["gonggong","NASA, ESA, C. Kiss (Konkoly Observatory), and J. Stansberry (STScI)","Public domain","Xiangliu_orbiting_225088_Gonggong_(2010,_cropped).jpg","No spacecraft has visited it. Even the best telescopes see little more than a dot."],"Eris":["eris","NASA/ESA/CSA JWST; A. C. de Souza Feliciano et al., M. Thévenot","CC BY-SA 4.0","Eris_and_moon_Dysnomia_JWST_NIRCam.jpg","No spacecraft has visited it. Even the best telescopes see little more than a dot."],"Sedna":["sedna","NASA/Hubble","Public domain","Sedna_PRC2004-14d.jpg","No spacecraft has visited it. Even the best telescopes see little more than a dot."],"Comet 67P":["comet-67p","ESA/Rosetta/MPS for OSIRIS Team","CC BY-SA 4.0","Comet_67P_True_color.jpg",""],"Halley’s Comet":["halleys-comet","NASA/W. Liller","Public domain","Lspn_comet_halley.jpg",""],"Hale-Bopp":["hale-bopp","E. Kolmhofer, H. Raab; Johannes Kepler Observatory","CC BY-SA 3.0","Comet_Hale-Bopp_1995O1.jpg",""],"Comet NEOWISE":["comet-neowise","SimgDe","CC BY-SA 4.0","Comet_2020_F3_(NEOWISE)_on_Jul_14_2020_aligned_to_stars.jpg",""]};
+// Photo of each answer: [file in objects/, credit, license, Wikimedia Commons file, note]
+const imgFig=n=>{const x=IMG[n];if(!x)return'';return`<figure class="objimg"><img src="objects/${x[0]}.jpg" alt="${esc(n)}" loading="lazy"><figcaption>${x[4]?`<span class="inote">${esc(x[4])}</span>`:''}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[3])}" target="_blank" rel="noopener">${esc(x[1])} · ${esc(x[2])}</a></figcaption></figure>`};
+const wikiUrl=n=>'https://en.wikipedia.org/wiki/'+encodeURIComponent((WIKI[n]||n).replace(/ /g,'_')).replace(/%2F/g,'/');
+// Events: e text, y year, x other year also scored as exact, f fact
+const E=[
+{e:'Copernicus publishes a book putting the Sun, not Earth, at the center',y:1543,f:'De revolutionibus appeared the year Copernicus died. It took about a century for the idea to win out.'},
+{e:'Tycho Brahe sees a brilliant “new star” in Cassiopeia',y:1572,f:'It was a supernova. Showing it lay beyond the Moon challenged the old belief that the heavens never change.'},
+{e:'Kepler publishes his first two laws of planetary motion',y:1609,f:'Astronomia Nova showed that planets move on ellipses and sweep out equal areas in equal times.'},
+{e:'Kepler’s supernova, the last one seen in our own galaxy with the naked eye',y:1604,f:'No supernova in the Milky Way has been seen with the naked eye since. Astronomers estimate one is overdue.'},
+{e:'Galileo discovers four moons orbiting Jupiter',y:1610,f:'Io, Europa, Ganymede and Callisto proved that not everything circles Earth.'},
+{e:'Christiaan Huygens discovers Titan, Saturn’s largest moon',y:1655,f:'Huygens also worked out that Saturn’s odd “ears” were a ring.'},
+{e:'Isaac Newton publishes the Principia, with his law of universal gravitation',y:1687,f:'Edmond Halley pushed Newton to publish and paid for the printing himself.'},
+{e:'Charles Messier publishes his first catalog of nebulae and star clusters',y:1774,f:'Messier was a comet hunter. He listed these fuzzy objects so he wouldn’t confuse them with comets.'},
+{e:'William Herschel discovers Uranus',y:1781,f:'It was the first planet found since ancient times. Herschel wanted to name it after King George III.'},
+{e:'Giuseppe Piazzi discovers Ceres, the first asteroid',y:1801,f:'Piazzi found it on New Year’s Day. Carl Friedrich Gauss then calculated its orbit so it could be found again.'},
+{e:'Friedrich Bessel makes the first measurement of a star’s distance (parallax)',y:1838,f:'Bessel measured 61 Cygni at about 10 light-years, close to today’s value of about 11.4.'},
+{e:'Neptune is found right where mathematics predicted it',y:1846,f:'Le Verrier calculated the position and Galle found the planet on his first night of looking.'},
+{e:'Helium is detected in sunlight, decades before it is found on Earth',y:1868,f:'Its yellow spectral line was spotted during a solar eclipse. The name comes from helios, Greek for Sun.'},
+{e:'Henrietta Leavitt publishes the link between a Cepheid star’s pulse period and its brightness',y:1912,f:'Her relation became the first reliable yardstick for measuring distances to other galaxies.'},
+{e:'Einstein completes the general theory of relativity',y:1915,f:'It explained a puzzling drift in Mercury’s orbit that Newton’s gravity couldn’t account for.'},
+{e:'Eddington’s eclipse expedition measures starlight bending around the Sun',y:1919,f:'The result made Einstein world-famous almost overnight.'},
+{e:'Cecilia Payne shows that stars are made mostly of hydrogen and helium',y:1925,f:'Her PhD thesis was later called the most brilliant ever written in astronomy.'},
+{e:'Edwin Hubble shows that more distant galaxies are moving away faster',y:1929,f:'This velocity–distance relation became the key evidence that the universe is expanding.'},
+{e:'Clyde Tombaugh discovers Pluto',y:1930,f:'Tombaugh was 24 years old. An 11-year-old girl, Venetia Burney, suggested the name.'},
+{e:'Sputnik 1 becomes the first artificial satellite',y:1957,f:'Its simple radio beeps could be picked up by amateurs around the world. The launch started the space race.'},
+{e:'Maarten Schmidt identifies the first quasar, 3C 273',y:1963,f:'Its huge redshift showed a starlike point was actually billions of light-years away and enormously bright.'},
+{e:'Penzias and Wilson detect the cosmic microwave background',y:1965,x:1964,f:'They first suspected pigeon droppings in their antenna. The signal was the afterglow of the Big Bang. (Detected in 1964, published in 1965.)'},
+{e:'Jocelyn Bell Burnell discovers the first pulsar',y:1967,f:'The signal was so regular it was nicknamed LGM-1, for “little green men.” It turned out to be a spinning neutron star.'},
+{e:'Apollo 11 lands the first people on the Moon',y:1969,f:'Neil Armstrong and Buzz Aldrin spent about two and a half hours walking on the surface.'},
+{e:'Voyager 1 launches',y:1977,f:'It is now the most distant human-made object, well over 150 times as far from the Sun as Earth.'},
+{e:'Charon, Pluto’s largest moon, is discovered',y:1978,f:'James Christy spotted a bump on blurry images of Pluto that repeated every 6.4 days.'},
+{e:'The Hubble Space Telescope launches',y:1990,f:'Its mirror was ground slightly wrong. Astronauts fitted corrective optics in 1993.'},
+{e:'Comet Shoemaker–Levy 9 crashes into Jupiter',y:1994,f:'It was the first collision between two solar system bodies ever watched. Some impact scars were larger than Earth.'},
+{e:'The first planet around a Sun-like star, 51 Pegasi b, is announced',y:1995,f:'It was a “hot Jupiter” orbiting its star every 4.2 days. Mayor and Queloz later won the Nobel Prize for it.'},
+{e:'Two teams find that the universe’s expansion is speeding up',y:1998,f:'They used distant supernovae. The unknown cause is called dark energy.'},
+{e:'The IAU reclassifies Pluto as a dwarf planet',y:2006,f:'A planet now has to clear its orbital neighborhood of other objects, and Pluto doesn’t.'},
+{e:'Voyager 1 enters interstellar space',y:2012,f:'It crossed the heliopause, where the Sun’s wind gives way to the gas between stars.'},
+{e:'Gravitational waves are detected for the first time',y:2015,x:2016,f:'LIGO caught two merging black holes on 14 September 2015. The result was announced in February 2016.'},
+{e:'New Horizons flies past Pluto',y:2015,f:'The spacecraft launched in 2006, the year Pluto was reclassified, and traveled more than nine years to get there.'},
+{e:'Seven Earth-sized planets are announced around the star TRAPPIST-1',y:2017,f:'Several of them orbit in the zone where liquid water could exist.'},
+{e:'The first image of a black hole’s shadow is released',y:2019,f:'The Event Horizon Telescope linked radio dishes worldwide to image the black hole in the galaxy M87.'},
+{e:'The James Webb Space Telescope launches',y:2021,f:'It launched on 25 December 2021 and orbits about 1.5 million km from Earth.'},
+{e:'Giordano Bruno, who argued that stars are distant suns with worlds of their own, is executed in Rome',y:1600,f:'He was burned for heresy. His cosmic ideas were only part of the charges, but he became a symbol of free thought.'},
+{e:'Pope Gregory XIII’s new calendar skips ten days to realign with the seasons',y:1582,f:'In Catholic countries, 4 October was followed directly by 15 October. Britain held out until 1752.'},
+{e:'A Dutch spectacle maker applies for the first patent on a telescope',y:1608,f:'Hans Lippershey was turned down because others claimed the idea too. Within a year Galileo had built his own.'},
+{e:'Galileo sees Venus go through a full set of phases, like the Moon',y:1610,f:'A full set of phases is only possible if Venus circles the Sun, which was strong evidence against an Earth-centered system.'},
+{e:'Kepler publishes his third law, linking a planet’s orbital period to its distance from the Sun',y:1619,f:'The period squared is proportional to the distance cubed. Newton later showed it follows from gravity.'},
+{e:'Galileo publishes his Dialogue comparing the Sun-centered and Earth-centered systems',y:1632,f:'The book led to his trial by the Inquisition in 1633. He spent the rest of his life under house arrest.'},
+{e:'Jeremiah Horrocks becomes the first person known to watch Venus cross the face of the Sun',y:1639,f:'He projected the Sun’s image onto a card in his room and used the event to estimate the Sun’s distance.'},
+{e:'Johannes Hevelius publishes the first detailed atlas of the Moon',y:1647,f:'Selenographia took him years of drawing at the telescope. He even engraved the plates himself.'},
+{e:'Giovanni Riccioli gives Moon features the names still used today, such as the Sea of Tranquility',y:1651,f:'He named craters after astronomers and philosophers, including Copernicus, though he himself rejected Copernicus’s system.'},
+{e:'Isaac Newton builds the first working reflecting telescope',y:1668,f:'Mirrors avoided the color fringes that plagued lens telescopes. Most large research telescopes are reflectors today.'},
+{e:'Giovanni Cassini discovers Iapetus, a moon that is bright on one side and dark on the other',y:1671,f:'Cassini noticed he could only see it on one side of Saturn and correctly guessed its two halves differ in brightness.'},
+{e:'Cassini spots the dark gap that splits Saturn’s rings in two',y:1675,f:'The Cassini Division is about 4,800 km wide. It is kept mostly clear by the gravity of the moon Mimas.'},
+{e:'Ole Rømer makes the first estimate of the speed of light, using the eclipses of Jupiter’s moon Io',y:1676,f:'Io’s eclipses came early when Earth was near Jupiter and late when it was far away. The difference was light’s travel time.'},
+{e:'Edmond Halley publishes a map predicting the path of a total solar eclipse across England',y:1715,f:'His prediction was off by only about 30 km. He asked the public to send in their observations, an early piece of citizen science.'},
+{e:'James Bradley discovers the aberration of starlight',y:1729,f:'Stars shift slightly as Earth moves through space. It was the first direct proof that Earth orbits the Sun.'},
+{e:'Halley’s Comet returns, as Edmond Halley had predicted',y:1758,x:1759,f:'It was spotted on Christmas night 1758 and passed closest to the Sun in 1759. Halley had died in 1742 and never saw it.'},
+{e:'Captain Cook’s expedition observes a transit of Venus from Tahiti',y:1769,f:'Observers around the world timed the transit to measure the distance from Earth to the Sun.'},
+{e:'John Michell suggests that a star could be so massive that light cannot escape it',y:1783,x:1784,f:'His “dark stars” were the first description of what we now call black holes, more than a century before Einstein.'},
+{e:'William Herschel discovers Titania and Oberon, the first known moons of Uranus',y:1787,f:'They are Uranus’s two largest moons. Their names come from Shakespeare’s A Midsummer Night’s Dream.'},
+{e:'Herschel discovers Saturn’s moons Mimas and Enceladus',y:1789,f:'He found them with his new 40-foot telescope, then the largest in the world.'},
+{e:'Pierre-Simon Laplace proposes that the solar system formed from a spinning cloud of gas',y:1796,f:'His nebular hypothesis is the ancestor of today’s theory that planets form in a disk around a young star.'},
+{e:'William Herschel discovers infrared light',y:1800,f:'He held thermometers past the red end of a sunlight spectrum and found they still warmed up.'},
+{e:'Heinrich Olbers discovers Vesta, the brightest asteroid',y:1807,f:'Vesta is the only asteroid sometimes visible to the naked eye. It was the fourth asteroid found.'},
+{e:'Joseph von Fraunhofer maps hundreds of dark lines in the Sun’s spectrum',y:1814,f:'The lines turned out to be fingerprints of chemical elements, the basis of how we learn what stars are made of.'},
+{e:'A spectacular Leonid meteor storm over North America launches the science of meteors',y:1833,f:'Observers saw thousands of meteors an hour, all streaming from one point in the sky. That showed they came from space.'},
+{e:'John W. Draper takes the first detailed photograph of the Moon',y:1840,f:'It was a daguerreotype that needed an exposure of about 20 minutes.'},
+{e:'Christian Doppler proposes that motion changes the color of light from a star',y:1842,f:'The Doppler effect later let astronomers measure how fast stars and galaxies move toward or away from us.'},
+{e:'Lord Rosse sees the spiral shape of the Whirlpool Galaxy',y:1845,f:'His telescope in Ireland, the Leviathan, was the largest in the world for over 70 years.'},
+{e:'Triton, Neptune’s largest moon, is discovered just weeks after Neptune itself',y:1846,f:'William Lassell found it 17 days after Neptune. It orbits backward, a sign it was captured.'},
+{e:'Hyperion, Saturn’s tumbling, spongelike moon, is discovered',y:1848,f:'It was found independently by the Bonds in the US and William Lassell in England within days of each other.'},
+{e:'Vega becomes the first star other than the Sun to be photographed',y:1850,f:'The picture was taken at Harvard College Observatory with a 100-second exposure.'},
+{e:'William Lassell discovers Uranus’s moons Ariel and Umbriel',y:1851,f:'Like Titania and Oberon, they are named after characters from English literature.'},
+{e:'Léon Foucault’s swinging pendulum shows Earth rotating',y:1851,f:'The pendulum’s swing slowly turns over the day. He first showed it to the public in Paris.'},
+{e:'The Carrington Event, the largest solar storm on record, strikes Earth',y:1859,f:'Telegraph wires sparked, and auroras were seen as far south as the Caribbean.'},
+{e:'William Huggins shows that some nebulae are made of glowing gas, not stars',y:1864,f:'He studied the Cat’s Eye Nebula through a spectroscope and saw a single bright line instead of a star’s rainbow.'},
+{e:'Asaph Hall discovers Mars’s two moons, Phobos and Deimos',y:1877,f:'He nearly gave up searching. His wife, Angeline, urged him to keep going.'},
+{e:'Amalthea becomes the last moon found by eye through a telescope',y:1892,f:'E. E. Barnard spotted it close to Jupiter’s glare. Every moon since has been found with photographs or spacecraft.'},
+{e:'Phoebe becomes the first moon discovered on photographs',y:1899,x:1898,f:'William Pickering found it on plates taken in 1898. It orbits Saturn backward and is likely a captured object.'},
+{e:'Annie Jump Cannon publishes the star classes O, B, A, F, G, K, M',y:1901,f:'She went on to classify around 350,000 stars by hand. The system is still used today.'},
+{e:'A huge explosion flattens about 80 million trees in remote Siberia',y:1908,f:'The Tunguska event was probably a space rock bursting in the air. No crater was ever found.'},
+{e:'Earth passes through the tail of Halley’s Comet, and “comet pills” are sold to frightened people',y:1910,f:'Spectra had found a toxic gas in comet tails, but the tail was far too thin to do any harm.'},
+{e:'Victor Hess discovers cosmic rays on a balloon flight',y:1912,f:'Radiation increased the higher he went, so it had to come from space. He later won a Nobel Prize.'},
+{e:'Harlow Shapley shows that the Sun is far from the center of the Milky Way',y:1918,f:'He mapped globular star clusters and found they center on a point in Sagittarius, thousands of light-years away.'},
+{e:'Shapley and Curtis hold the “Great Debate” about whether spiral nebulae are separate galaxies',y:1920,f:'Curtis was right that they are other galaxies. Shapley was right that the Sun is far from the Milky Way’s center.'},
+{e:'Edwin Hubble finds a Cepheid star in Andromeda, proving it is a separate galaxy',y:1923,x:1925,f:'He spotted it in October 1923, and the result was announced in January 1925. The universe suddenly became vastly bigger.'},
+{e:'Robert Goddard launches the first liquid-fueled rocket',y:1926,f:'It flew for about 2.5 seconds and reached a height of about 12 meters, landing in a cabbage field.'},
+{e:'Georges Lemaître proposes that the universe is expanding',y:1927,f:'The Belgian priest and physicist worked this out two years before Hubble’s famous result.'},
+{e:'Subrahmanyan Chandrasekhar calculates the maximum mass of a white dwarf',y:1930,x:1931,f:'He worked it out at age 19 on a ship to England. Heavier dead stars must collapse further, into neutron stars or black holes.'},
+{e:'Karl Jansky detects radio waves from the center of the Milky Way',y:1932,x:1933,f:'He was tracking down static for Bell Labs. His find started radio astronomy.'},
+{e:'Fritz Zwicky proposes invisible “dark matter” to explain the Coma galaxy cluster',y:1933,f:'The galaxies moved too fast to be held together by the matter he could see.'},
+{e:'Hans Bethe explains how stars shine by fusing hydrogen into helium',y:1939,x:1938,f:'He worked out the fusion chains in the Sun and heavier stars and won the Nobel Prize for it.'},
+{e:'Gerard Kuiper finds that Titan has an atmosphere',y:1944,f:'He detected methane. Titan remains the only moon with a thick atmosphere.'},
+{e:'Gerard Kuiper discovers Miranda, Uranus’s small, patchwork moon',y:1948,f:'Voyager 2 later showed huge cliffs on it, including one roughly 20 km high.'},
+{e:'Alpher, Bethe and Gamow publish how the Big Bang made the lightest elements',y:1948,f:'Gamow added Bethe’s name so the author list would sound like alpha, beta, gamma.'},
+{e:'Fred Hoyle coins the term “Big Bang” on a BBC radio show',y:1949,f:'Hoyle preferred a steady-state universe. The name stuck anyway.'},
+{e:'Jan Oort proposes a vast cloud of comets surrounding the solar system',y:1950,f:'The Oort cloud may reach a light-year or more from the Sun. It has never been seen directly.'},
+{e:'A landmark paper shows how stars forge most of the chemical elements',y:1957,f:'The paper by Burbidge, Burbidge, Fowler and Hoyle is known simply as B²FH.'},
+{e:'Explorer 1, the first US satellite, discovers belts of radiation around Earth',y:1958,f:'James Van Allen’s instrument found them. They are now called the Van Allen belts.'},
+{e:'Luna 3 photographs the far side of the Moon for the first time',y:1959,f:'The far side turned out to have almost none of the dark “seas” that cover the near side.'},
+{e:'Eugene Shoemaker proves that Meteor Crater in Arizona was made by an impact',y:1960,f:'He found coesite, a mineral formed only under huge shock pressures.'},
+{e:'Yuri Gagarin becomes the first person in space',y:1961,f:'His flight around Earth on Vostok 1 lasted 108 minutes.'},
+{e:'Mariner 2 flies past Venus, the first successful visit to another planet',y:1962,f:'It found that Venus’s surface is scorching hot, ending hopes of a tropical world under the clouds.'},
+{e:'Mariner 4 sends back the first close-up pictures of Mars',y:1965,f:'Its 22 photos showed craters, not canals, and dashed hopes of a living Mars.'},
+{e:'Apollo 8 astronauts take the “Earthrise” photograph',y:1968,f:'They were the first people to orbit the Moon. The photo is often credited with inspiring the environmental movement.'},
+{e:'Venera 7 makes the first soft landing on another planet, Venus',y:1970,f:'It sent back about 23 minutes of faint signals from a surface hot enough to melt lead.'},
+{e:'Lunokhod 1, the first robotic rover on another world, starts driving on the Moon',y:1970,f:'It was steered from Earth and drove about 10 km over almost a year.'},
+{e:'Mariner 9 becomes the first spacecraft to orbit another planet',y:1971,f:'It arrived at Mars during a global dust storm and later mapped Olympus Mons and Valles Marineris.'},
+{e:'Apollo 17 astronauts take the “Blue Marble” photo of the whole Earth',y:1972,f:'It was the last crewed Moon mission. No one has been farther than low Earth orbit since.'},
+{e:'Pioneer 10 makes the first flyby of Jupiter',y:1973,f:'It proved a spacecraft could cross the asteroid belt and survive Jupiter’s radiation.'},
+{e:'Mariner 10 makes the first flyby of Mercury',y:1974,f:'It was also the first spacecraft to use another planet’s gravity, Venus’s, to change course.'},
+{e:'Hulse and Taylor discover a pair of neutron stars orbiting each other',y:1974,f:'Their orbit shrinks exactly as gravitational waves would predict. It won the Nobel Prize in 1993.'},
+{e:'Scientists propose that the Moon formed when a Mars-sized body hit the young Earth',y:1975,x:1976,f:'The giant-impact idea is now the leading explanation. The impactor is often called Theia.'},
+{e:'Viking 1 lands on Mars and sends back the first pictures from its surface',y:1976,f:'It worked for over six years. Its tests for life gave puzzling results that are still debated.'},
+{e:'Astronomers discover rings around Uranus',y:1977,f:'A star flickered several times before and after passing behind Uranus. Thin, dark rings were blocking its light.'},
+{e:'Voyager 1 discovers active volcanoes on Io',y:1979,f:'Linda Morabito, a navigation engineer, spotted a plume rising off Io’s edge in an image.'},
+{e:'The Alvarez team proposes that an asteroid impact killed the dinosaurs',y:1980,f:'They found a worldwide layer of iridium, a metal rare on Earth but common in asteroids.'},
+{e:'The IRAS satellite finds a dusty disk around the star Vega',y:1983,f:'It was the first evidence of planet-forming material around another star.'},
+{e:'Voyager 2 makes the first and only flyby of Uranus',y:1986,f:'It discovered 10 new moons and found the planet’s magnetic field wildly tilted.'},
+{e:'The Giotto probe flies through the head of Halley’s Comet',y:1986,f:'It found a dark, peanut-shaped nucleus about 15 km long, blacker than coal.'},
+{e:'A supernova explodes in the Large Magellanic Cloud, the closest seen in nearly 400 years',y:1987,f:'Neutrino detectors on Earth caught about two dozen particles from it hours before the light arrived.'},
+{e:'Voyager 2 flies past Neptune and finds geysers on Triton',y:1989,f:'It was the final planet of Voyager 2’s Grand Tour. No spacecraft has been back since.'},
+{e:'Voyager 1 takes the “Pale Blue Dot” photo of Earth from about 6 billion km away',y:1990,f:'Carl Sagan pushed for the photo. In it, Earth is a fraction of a single pixel.'},
+{e:'The Chicxulub crater in Mexico is identified as the dinosaur-killing impact site',y:1991,f:'The crater is about 180 km wide and buried under the Yucatán Peninsula.'},
+{e:'The first planets beyond our solar system are confirmed, orbiting a dead star',y:1992,f:'They circle a pulsar, a spinning neutron star, which makes them an unlikely home for life.'},
+{e:'The first Kuiper belt object after Pluto and Charon is discovered',y:1992,f:'David Jewitt and Jane Luu had searched for five years. Thousands are now known.'},
+{e:'The COBE satellite detects tiny ripples in the cosmic microwave background',y:1992,f:'These slight unevennesses were the seeds of every galaxy. The work won a Nobel Prize.'},
+{e:'The first moon of an asteroid, Dactyl, is found circling Ida',y:1993,x:1994,f:'The Galileo spacecraft photographed it in 1993, and it was noticed in the data in 1994.'},
+{e:'The Galileo probe plunges into Jupiter’s atmosphere',y:1995,f:'It was the first probe to enter a giant planet’s atmosphere and sent data for about an hour before being crushed.'},
+{e:'Hubble stares at a tiny, empty-looking patch of sky for days, revealing thousands of galaxies',y:1995,x:1996,f:'The Hubble Deep Field was taken in December 1995 and released in January 1996.'},
+{e:'Scientists claim a Martian meteorite found in Antarctica may hold signs of ancient life',y:1996,f:'The meteorite is called ALH84001. Most researchers now think the features formed without life.'},
+{e:'Mars Pathfinder lands and releases Sojourner, the first rover on Mars',y:1997,f:'It bounced to a landing on airbags. Sojourner was about the size of a microwave oven.'},
+{e:'Comet Hale–Bopp is visible to the naked eye for a record 18 months',y:1997,f:'It was one of the most-watched comets in history. It will not return for more than 2,000 years.'},
+{e:'The first piece of the International Space Station is launched',y:1998,f:'The Russian-built Zarya module came first. The station has been continuously crewed since 2000.'},
+{e:'NEAR Shoemaker lands on the asteroid Eros',y:2001,f:'It wasn’t designed to land but touched down gently anyway and kept sending data.'},
+{e:'Sedna, an object on an extremely distant orbit, is discovered',y:2003,x:2004,f:'It was spotted in November 2003 and announced in 2004. One orbit takes roughly 11,000 years.'},
+{e:'The rovers Spirit and Opportunity land on Mars',y:2004,f:'They were planned to last 90 days. Opportunity kept driving for almost 15 years.'},
+{e:'Cassini enters orbit around Saturn',y:2004,f:'It spent 13 years at Saturn and discovered several new moons.'},
+{e:'The Huygens probe lands on Titan',y:2005,f:'It is the most distant landing ever made. The ground looked like damp sand scattered with ice pebbles.'},
+{e:'NASA’s Deep Impact mission fires a copper projectile into a comet',y:2005,f:'The collision with Comet Tempel 1 happened on 4 July and blasted out a cloud of material for study.'},
+{e:'Eris, a dwarf planet about as large as Pluto, is announced',y:2005,f:'Its discovery forced astronomers to define “planet,” which led to Pluto’s reclassification a year later.'},
+{e:'Cassini discovers jets of water ice spraying from Enceladus',y:2005,f:'The jets come from an ocean beneath the ice. Cassini later flew through them and tasted the spray.'},
+{e:'Cassini’s radar finds lakes of liquid methane on Titan',y:2006,f:'Titan is the only other world known to have stable liquid on its surface.'},
+{e:'The Phoenix lander confirms water ice just under the soil of Mars',y:2008,f:'Chunks of bright material in a trench it dug slowly vanished over days, which showed they were ice.'},
+{e:'The first direct photo of a multi-planet system around another star is released',y:2008,f:'Three planets were seen orbiting the star HR 8799. A fourth was found in 2010.'},
+{e:'The Kepler space telescope launches to hunt for Earth-sized planets',y:2009,f:'It found thousands of planets by watching for tiny dips in starlight.'},
+{e:'NASA crashes a rocket stage into a crater near the Moon’s south pole and finds water',y:2009,f:'The LCROSS mission’s impact threw up a plume containing water ice.'},
+{e:'MESSENGER becomes the first spacecraft to orbit Mercury',y:2011,f:'It found water ice in permanently shadowed craters on the planet closest to the Sun.'},
+{e:'The Curiosity rover lands on Mars using a rocket-powered “sky crane”',y:2012,f:'The hovering crane lowered the car-sized rover on cables, then flew off to crash a safe distance away.'},
+{e:'A meteor explodes over Chelyabinsk, Russia, injuring around 1,500 people',y:2013,f:'Most injuries were from glass shattered by the shock wave. The rock was about 20 meters across.'},
+{e:'Rosetta’s Philae lander touches down on a comet',y:2014,f:'Its harpoons failed and it bounced, coming to rest in shadow on comet 67P.'},
+{e:'Dawn becomes the first spacecraft to orbit a dwarf planet',y:2015,f:'At Ceres it found bright spots of salt left behind by briny water.'},
+{e:'Juno arrives at Jupiter',y:2016,f:'Its looping polar orbit gave the first close views of Jupiter’s poles, covered in clusters of cyclones.'},
+{e:'A planet is found orbiting Proxima Centauri, the closest star to the Sun',y:2016,f:'Proxima b is about 4.2 light-years away and orbits in its star’s habitable zone.'},
+{e:'Astronomers detect both gravitational waves and light from two merging neutron stars',y:2017,f:'The collision showed that such events forge heavy elements like gold.'},
+{e:'Cassini ends its mission by diving into Saturn',y:2017,f:'The dive kept it from someday crashing into and contaminating Enceladus or Titan.'},
+{e:'ʻOumuamua, the first known object from another star system, passes through ours',y:2017,f:'It is long and thin and sped up slightly as it left. Its name is Hawaiian for “scout.”'},
+{e:'New Horizons flies past Arrokoth, the most distant object ever explored',y:2019,f:'The flyby was on New Year’s Day. It looks like a flattened snowman: two lobes gently stuck together.'},
+{e:'China’s Chang’e 4 makes the first landing on the far side of the Moon',y:2019,f:'It relied on a relay satellite to talk to Earth, since the Moon blocks direct signals.'},
+{e:'Japan’s Hayabusa2 returns samples from the asteroid Ryugu',y:2020,f:'The capsule landed in the Australian desert carrying about 5 grams of rock and dust.'},
+{e:'The Ingenuity helicopter makes the first powered flight on another planet',y:2021,f:'It flew in Mars’s thin air 72 times, although it was planned for just five flights.'},
+{e:'The James Webb Space Telescope releases its first full-color images',y:2022,f:'The first image, a deep field of the cluster SMACS 0723, was shown by the US president on 11 July.'},
+{e:'NASA’s DART spacecraft deliberately crashes into an asteroid and changes its orbit',y:2022,f:'It shortened the moonlet Dimorphos’s orbit around Didymos by about 33 minutes: the first test of planetary defense.'},
+{e:'The first image of Sagittarius A*, the black hole at the center of the Milky Way, is released',y:2022,f:'It is about four million times the mass of the Sun.'},
+{e:'India’s Chandrayaan-3 lands near the Moon’s south pole',y:2023,f:'India became the fourth country to land softly on the Moon.'},
+{e:'OSIRIS-REx drops off a capsule of samples from the asteroid Bennu',y:2023,f:'It was the largest asteroid sample ever returned, about 120 grams.'},
+{e:'Europa Clipper launches to study Jupiter’s ocean moon',y:2024,f:'It is the largest planetary spacecraft NASA has built. It arrives at Jupiter in 2030.'},
+{e:'The Vera C. Rubin Observatory releases its first images',y:2025,f:'It will photograph the whole southern sky every few nights for ten years.'},
+{e:'3I/ATLAS, the third known interstellar object, is discovered',y:2025,f:'It is a comet from another star system, moving faster than either ʻOumuamua or Borisov.'},
+{e:'The Nancy Grace Roman Space Telescope releases its first images',y:2026,f:'Seven images came out on 7 December, including the Carina Nebula, the Milky Way’s core and the galaxy cluster Abell 3128, which is the photo at the top of this page. Each Roman image covers an area of sky about 100 times larger than one from Hubble’s infrared camera.'},
+{e:'2I/Borisov, the first known comet from another star system, is discovered',y:2019,f:'An amateur astronomer in Crimea, Gennadiy Borisov, found it with a telescope he built himself.'}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();
+const KEY=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const DAY=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+const MAXG=6, YMIN=1500, YMAX=now.getFullYear();
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const idx=n=>[...Array(n).keys()];
+const dailyObj=shuf(idx(O.length),7)[DAY%O.length];
+const dailyEv=shuf(idx(E.length),DAY).slice(0,5);
+
+let S={};
+try{S=JSON.parse(localStorage.getItem('astro-daily-v1'))||{}}catch(e){}
+S.o2=S.o2||{};S.yr=S.yr||{};S.note=S.note||[];
+const save=()=>{try{localStorage.setItem('astro-daily-v1',JSON.stringify(S))}catch(e){}};
+
+let og,yg;
+
+function learn(t,f,ok,quiet){
+  S.note=S.note.filter(x=>x.t!==t);
+  S.note.unshift({t,f,ok,d:KEY});
+  S.note=S.note.slice(0,60);save();if(!quiet)renderNotes();
+}
+function renderNotes(){
+  $('#nlearn').textContent=S.note.length;
+  $('#notes').innerHTML=S.note.length?S.note.slice(0,12).map(n=>`<div><b>${esc(n.t)}</b>${n.ok?'':'<em>Review</em> '}${esc(n.f)}</div>`).join(''):'<p class="empty">Nothing yet. Finish a puzzle and its fact lands here.</p>';
+}
+function streak(){
+  let s=0;const d=new Date(now);
+  const k=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+  if(!(S.o2[k(d)]&&S.o2[k(d)].won))d.setDate(d.getDate()-1);
+  while(S.o2[k(d)]&&S.o2[k(d)].won){s++;d.setDate(d.getDate()-1)}
+  return s;
+}
+
+/* ---------- Guess the object ---------- */
+const fmtD=d=>d<1?d.toFixed(2)+' km':d<100?(+d.toFixed(1)).toLocaleString()+' km':Math.round(d).toLocaleString()+' km';
+const fmtA=a=>(a<10?a.toFixed(2):a<100?a.toFixed(1):Math.round(a))+' AU';
+const fmtY=y=>y<0?'Ancient':String(y);
+const fmtK=k=>k>=1e6?(k/1e6).toFixed(2)+'M km':k>=1e4?Math.round(k/1000)+'k km':k>=10?Math.round(k).toLocaleString()+' km':k.toFixed(1)+' km';
+const yv=o=>o.y<0?-3000:o.y;
+const KIN=[['TNO','Dwarf planet'],['TNO','Centaur'],['Centaur','Comet'],['Asteroid','Dwarf planet']];
+const kin=(a,b)=>KIN.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+const lr=(g,t,span)=>1-Math.min(1,Math.abs(Math.log10(g/t))/span);
+function num(g,t,yr){
+  if(g===t)return['hit',''];
+  const close=yr?Math.abs(g-t)<=20:Math.max(g,t)/Math.min(g,t)<=1.25;
+  return[close?'near':'miss',g<t?'↑':'↓'];
+}
+function cellsFor(gi,ti){
+  const g=O[gi],t=O[ti];
+  const d=num(g.d,t.d),a=num(g.a,t.a),y=num(yv(g),yv(t),1);
+  let orb={c:g.o===t.o?'hit':'miss',v:g.o,ar:''};
+  if(g.o===t.o&&g.p&&t.p)orb={c:'hit',v:`${g.o} · ${fmtK(g.p)}`,ar:num(g.p,t.p)[1]};
+  const gt=g.tr,tt=t.tr,inter=gt.filter(x=>tt.includes(x)).length;
+  const same=gt.length===tt.length&&inter===gt.length;
+  return[
+    {c:g.t===t.t?'hit':kin(g.t,t.t)?'near':'miss',v:g.t,ar:''},
+    orb,
+    {c:d[0],v:fmtD(g.d),ar:d[1]},
+    {c:a[0],v:fmtA(g.a),ar:a[1]},
+    {c:y[0],v:fmtY(g.y),ar:y[1]},
+    {c:same?'hit':inter?'near':'miss',v:gt.length?gt.join(' · '):'None',ar:''}
+  ];
+}
+// How close a guess is, 0 to 1: parent 30%, type 15%, distance 20%, size 20%, traits 15%
+function match(gi,ti){
+  if(gi===ti)return 1;
+  const g=O[gi],t=O[ti],u=new Set([...g.tr,...t.tr]).size;
+  const j=u?g.tr.filter(x=>t.tr.includes(x)).length/u:1;
+  return .30*(g.o===t.o)+.15*(g.t===t.t?1:kin(g.t,t.t)?.5:0)+.2*lr(g.a,t.a,1.5)+.2*lr(g.d,t.d,2)+.15*j;
+}
+function oScore(){
+  if(og.won)return 100-10*(og.g.length-1);
+  return Math.round(45*Math.max(0,...og.g.map(gi=>match(gi,og.t))));
+}
+const byName=n=>O.findIndex(o=>o.n===n);
+function newObj(daily){
+  if(daily){
+    const s=S.o2[KEY]||{g:[],done:false,won:false};
+    og={daily:true,t:dailyObj,g:s.g.map(byName).filter(i=>i>=0),done:s.done,won:s.won};
+  }else{
+    let t;do{t=Math.floor(Math.random()*O.length)}while(t===dailyObj&&O.length>1);
+    og={daily:false,t,g:[],done:false,won:false};
+  }
+  renderObj();
+}
+function persistObj(){if(og.daily){S.o2[KEY]={g:og.g.map(i=>O[i].n),done:og.done,won:og.won,s:og.done?oScore():null};save();$('#streak').textContent=streak()}}
+function guessObj(i){
+  if(og.done||og.g.includes(i))return;
+  og.g.push(i);
+  if(i===og.t){og.done=true;og.won=true}
+  else if(og.g.length>=MAXG){og.done=true}
+  if(og.done){const t=O[og.t];learn(t.n,t.f,og.won)}
+  persistObj();renderObj();
+  const beh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  if(og.done){const r=$('#o-end .reveal');if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView({behavior:beh,block:'start'})}
+  // Bring the newest guess's tiles (and any clue it just unlocked) into view.
+  else{const g=$('#o-rows .guess');if(g)g.scrollIntoView({behavior:beh,block:'nearest'})}
+}
+function renderObj(){
+  const t=O[og.t];
+  $('#o-status').textContent=(og.daily?'Today’s object':'Random object')+(og.done?' · finished':` · guess ${og.g.length+1} of ${MAXG}`);
+  // Guesses run newest first. A clue sits in the list right after the wrong guess that unlocked it
+  // (the 2nd and 4th), so a newly unlocked clue lands at the top, just under the guess box.
+  const row=gi=>`<div class="guess"><h3>${esc(O[gi].n)} <small>${Math.round(match(gi,og.t)*100)}% match</small></h3><div class="tiles">${cellsFor(gi,og.t).map((c,k)=>`<div class="tile ${c.c}"><i>${['Type','Orbits','Size','From Sun','Found','Traits'][k]}</i>${esc(c.v)}${c.ar?`<b>${c.ar}</b>`:''}</div>`).join('')}</div></div>`;
+  const clue=(k,fresh)=>`<div class="clue inline${fresh?' fresh':''}"><span>Clue ${k+1}</span>${esc(t.c[k])}</div>`;
+  const list=[];let used=0;
+  og.g.forEach((gi,i)=>{
+    list.push(row(gi));
+    if(gi!==og.t&&(i===1||i===3)&&t.c[used]){list.push(clue(used,i===og.g.length-1));used++}
+  });
+  list.reverse();
+  if(!og.done&&used<t.c.length){const need=(used?4:2)-og.g.length;list.unshift(`<p class="cluehint">Clue ${used+1} unlocks after ${need} more wrong ${need===1?'guess':'guesses'}.</p>`)}
+  $('#o-rows').innerHTML=list.join('');
+  // Clues the game ended before unlocking are shown with the answer
+  $('#o-clues').innerHTML=og.done&&used<t.c.length?t.c.slice(used).map((c,k)=>`<div class="clue"><span>Clue ${used+k+1}</span>${esc(c)}</div>`).join(''):'';
+  $('#o-form').hidden=og.done;
+  if(og.done){
+    let best=og.g[0];for(const gi of og.g)if(match(gi,og.t)>match(best,og.t))best=gi;
+    const bm=Math.round(match(best,og.t)*100);
+    $('#o-end').innerHTML=`<div class="reveal ${og.won?'won':'lost'}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="outcome"><span class="badge">${og.won?'✓ Solved':'✕ Missed'}</span><span class="status">${og.won?`in ${og.g.length} ${og.g.length===1?'guess':'guesses'}`:`Your closest was ${esc(O[best].n)}. The answer was`}</span></div>${og.won?'':`<span class="pill">Best guess <b>${bm}%</b> match</span>`}</div>
+      <div class="rv">${imgFig(t.n)}<div class="rvtext"><h2>${esc(t.n)}</h2>
+      <div class="stats">${esc(t.t)} orbiting ${esc(t.o)}${t.p?` at ${fmtK(t.p)}`:''} · ${fmtD(t.d)} across · ${fmtA(t.a)} from the Sun · ${t.y<0?'known since antiquity':'discovered '+t.y} · traits: ${t.tr.length?t.tr.join(', '):'none'}</div>
+      <p>${esc(t.f)}</p></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="o-share">Copy result</button><button class="btn ghost" id="o-next">Play a random one</button><a class="btn ghost" href="${wikiUrl(t.n)}" target="_blank" rel="noopener">Read about ${esc(t.n)} on Wikipedia</a></div>
+      <div class="toast" id="o-toast"></div></div>`;
+    $('#o-share').onclick=()=>{
+      const grid=og.g.map(gi=>cellsFor(gi,og.t).map(c=>c.c==='hit'?'🟩':c.c==='near'?'🟧':'⬛').join('')).join('\n');
+      const txt=`Daily astronomy · object ${og.daily?KEY:'(random)'} · ${og.won?`found in ${og.g.length}/${MAXG}`:`not found · best guess ${bm}% match`}\n${grid}`;
+      navigator.clipboard.writeText(txt).then(()=>$('#o-toast').textContent='Copied.',()=>$('#o-toast').textContent='Copy was blocked here.');
+    };
+    $('#o-next').onclick=()=>newObj(false);
+  }else{$('#o-end').innerHTML=''}
+}
+// suggestions
+let sel=0;
+function matches(){
+  const q=$('#o-in').value.trim().toLowerCase();
+  if(!q)return[];
+  return idx(O.length).filter(i=>!og.g.includes(i)&&O[i].n.toLowerCase().replace('the ','').includes(q.replace(/^the /,''))).sort((a,b)=>O[a].n.toLowerCase().indexOf(q)-O[b].n.toLowerCase().indexOf(q)).slice(0,6);
+}
+function renderSugg(){
+  const m=matches(),box=$('#o-sugg');
+  if(!m.length){box.hidden=true;box.innerHTML='';return}
+  sel=Math.min(sel,m.length-1);
+  box.innerHTML=m.map((i,k)=>`<button type="button" data-i="${i}" class="${k===sel?'on':''}">${esc(O[i].n)} <small>${esc(O[i].t)}</small></button>`).join('');
+  box.hidden=false;
+}
+$('#o-in').addEventListener('input',()=>{sel=0;renderSugg()});
+$('#o-in').addEventListener('keydown',e=>{
+  const m=matches();
+  if(e.key==='ArrowDown'){sel=Math.min(sel+1,m.length-1);renderSugg();e.preventDefault()}
+  if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);renderSugg();e.preventDefault()}
+  if(e.key==='Escape'){$('#o-sugg').hidden=true}
+});
+$('#o-sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i)}});
+function pick(i){$('#o-in').value='';$('#o-sugg').hidden=true;guessObj(i);if(!og.done)$('#o-in').focus({preventScroll:true})}
+$('#o-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m=matches();
+  const q=$('#o-in').value.trim().toLowerCase();
+  const exact=idx(O.length).find(i=>O[i].n.toLowerCase()===q||O[i].n.toLowerCase()==='the '+q);
+  if(exact!==undefined&&!og.g.includes(exact))pick(exact);else if(m.length)pick(m[sel]);
+});
+$('#o-daily').onclick=()=>newObj(true);
+$('#o-rand').onclick=()=>newObj(false);
+
+/* ---------- Reveal scenes: full-screen, played before the answer shows ----------
+   0 Exact year: supernova that becomes the Crab Nebula (scene 5) · 1 So close: planetary collision · 2 Nearly there: comet
+   3 Not quite: meteor · 4 Way off (50+ years): the moon cracks in half */
+// The Exact year scene ends on Webb's image of the Crab Nebula, so load it early
+const CRAB=new Image();CRAB.src='crab.jpg';
+function scene(vi,done){
+  if(vi===0)vi=5; // Exact year plays the Crab Nebula version
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+  const W=innerWidth,H=innerHeight,dpr=Math.min(2,window.devicePixelRatio||1),S=Math.min(W,H),cx=W/2,cy=H*.45;
+  const c=document.createElement('canvas');c.className='scene';c.width=W*dpr;c.height=H*dpr;
+  c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const g=c.getContext('2d');g.scale(dpr,dpr);
+  const R=Math.random,TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const eo=t=>1-Math.pow(1-cl(t),3),ei=t=>Math.pow(cl(t),2),eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  const lerp=(a,b,t)=>a+(b-a)*t,mix=(a,b,t)=>a.map((v,i)=>Math.round(lerp(v,b[i],cl(t))));
+  const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${cl(a)})`;
+  const WHITE=[255,255,255],BLUE=[185,204,255],TEAL=[47,209,189],CORAL=[255,138,107],GOLD=[255,210,122],VIOLET=[150,120,255],GREY=[150,156,184];
+  // Scenes are choreographed on these lengths, then played a little faster so each ends half a second sooner
+  const D=[4,3.6,3.2,3.2,3.8,5.4][vi],SPD=D/(D-.5);
+  const stars=Array.from({length:Math.round(W*H/5000)},()=>({x:R()*W,y:R()*H,r:R()*1.2+.3,a:R()*.6+.2,f:R()*6+2,p:R()*TAU}));
+  const parts=[];
+  const add=(x,y,vx,vy,o)=>parts.push(Object.assign({x,y,vx,vy,t:0,l:1.5,r:1.5,c:WHITE,drag:.5,gr:0,trail:0},o));
+  const glow=(x,y,r,col,a,core=.2)=>{if(r<=0||a<=0)return;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,rgba(WHITE,a));gr.addColorStop(core,rgba(col,a*.8));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+  const ring=(x,y,r,w,col,a)=>{if(a<=0||r<=0)return;g.strokeStyle=rgba(col,a);g.lineWidth=Math.max(.5,w);g.beginPath();g.arc(x,y,r,0,TAU);g.stroke()};
+  const planet=(x,y,r,lit,dark,sx=1,sy=1,craters)=>{
+    g.save();g.globalCompositeOperation='source-over';g.translate(x,y);g.scale(sx,sy);
+    const gr=g.createRadialGradient(-r*.4,-r*.4,r*.05,0,0,r*1.05);gr.addColorStop(0,rgba(lit,1));gr.addColorStop(.7,rgba(dark,1));gr.addColorStop(1,rgba(mix(dark,[0,0,0],.5),1));
+    g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();
+    if(craters)for(const[a,b,s]of craters){g.fillStyle='rgba(40,44,66,.35)';g.beginPath();g.arc(a*r,b*r,s*r,0,TAU);g.fill()}
+    g.restore();
+  };
+  const stepParts=dt=>{
+    for(const p of parts){
+      p.t+=dt;if(p.t>p.l)continue;
+      const k=Math.pow(p.drag,dt);p.vx*=k;p.vy=p.vy*k+p.gr*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      const a=(1-p.t/p.l)*(p.a??1);
+      if(p.trail){g.strokeStyle=rgba(p.c,a);g.lineWidth=p.r*2;g.lineCap='round';g.beginPath();g.moveTo(p.x-p.vx*p.trail,p.y-p.vy*p.trail);g.lineTo(p.x,p.y);g.stroke()}
+      else{g.fillStyle=rgba(p.c,a);g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill()}
+    }
+  };
+  const label=(t,t1,text,col)=>{
+    const a=cl((t-t1)/.4),fs=cl(S*.075,30,60);
+    if(a<=0)return;
+    g.save();g.globalCompositeOperation='source-over';g.globalAlpha=a;
+    g.font=`700 ${fs}px "Inter Tight", Inter, system-ui, sans-serif`;g.textAlign='center';g.textBaseline='middle';
+    g.shadowColor=rgba(col,.8);g.shadowBlur=24;g.fillStyle=rgba(col,1);
+    g.fillText(text,cx,H*.84+(1-eo(a))*12);
+    g.restore();
+  };
+  let mem={},hist=[];
+  const once=k=>mem[k]?false:(mem[k]=true);
+
+  const scenes=[
+  // 0 · Supernova: a star swells, collapses, detonates, and leaves a glowing nebula
+  (t,dt)=>{
+    const B=1.05;
+    if(t<B){
+      const pre=t/B,r=lerp(S*.012,S*.03,ei(pre))*(t>B-.18?lerp(1,.3,(t-(B-.18))/.18):1);
+      glow(cx,cy,r*6+Math.sin(t*40)*pre*r,GOLD,.35+pre*.5,.15);
+      glow(cx,cy,r*2,BLUE,1,.4);
+    }
+    if(t>=B&&once('boom')){
+      for(let i=0;i<320;i++){const a=R()*TAU,s=S*(.25+R()*1.4);add(cx,cy,Math.cos(a)*s,Math.sin(a)*s,{l:1.8+R()*1.2,r:.6+R()*1.6,c:[WHITE,BLUE,TEAL,GOLD,CORAL][i%5],drag:.45,trail:.045})}
+      for(let i=0;i<7;i++){const a=R()*TAU,d=S*(.03+R()*.08);mem['n'+i]={x:cx+Math.cos(a)*d,y:cy+Math.sin(a)*d,c:[TEAL,CORAL,VIOLET,GOLD,TEAL,VIOLET,CORAL][i],s:.8+R()*.6}}
+    }
+    if(t>=B){
+      const k=t-B;
+      g.fillStyle=rgba([225,235,255],.9*Math.exp(-k*5));g.fillRect(0,0,W,H);
+      for(let i=0;i<7;i++){const n=mem['n'+i],grow=eo(k/2.4);glow(n.x+(n.x-cx)*grow*1.5,n.y+(n.y-cy)*grow*1.5,S*lerp(.08,.34,grow)*n.s,n.c,.32*cl(k/.5)*(1-cl((k-1.9)/1.1)),.05)}
+      ring(cx,cy,eo(k/1.8)*S*1.1,8*(1-k/1.8),TEAL,.9*(1-k/1.8));
+      ring(cx,cy,eo((k-.15)/2)*S*.8,5*(1-k/2),CORAL,.7*(1-(k-.15)/2));
+      glow(cx,cy,S*lerp(.5,.06,eo(k/.6)),BLUE,.9*(1-cl(k/2.6))+.15,.25);
+      const pulse=.6+.4*Math.sin(k*18);
+      glow(cx,cy,S*.025*pulse,WHITE,.9*(1-cl((k-2)/1)),.5);
+      g.strokeStyle=rgba(BLUE,.5*pulse*(1-cl((k-2)/1)));g.lineWidth=1.5;g.beginPath();g.moveTo(cx-S*.06,cy);g.lineTo(cx+S*.06,cy);g.moveTo(cx,cy-S*.06);g.lineTo(cx,cy+S*.06);g.stroke();
+    }
+    stepParts(dt);label(t,1.7,VERD[0][0],TEAL);
+  },
+  // 1 · Planetary collision: two worlds meet, debris sprays, a molten world forms a ring
+  (t,dt)=>{
+    const T=1.25,ra=S*.075,rb=S*.05;
+    if(t<T){
+      const e=ei(t/T),ax=lerp(-ra*2,cx-ra*.6,e),ay=lerp(cy+S*.18,cy+ra*.1,e),bx=lerp(W+rb*2,cx+rb*.6,e),by=lerp(cy-S*.16,cy-rb*.1,e);
+      glow(ax,ay,ra*1.5,TEAL,.25,.6);glow(bx,by,rb*1.5,CORAL,.25,.6);
+      planet(ax,ay,ra,[200,245,238],[31,143,130]);planet(bx,by,rb,[255,214,200],[194,85,58]);
+    }else{
+      const k=t-T;
+      if(once('hit')){
+        for(let i=0;i<200;i++){const a=(R()<.7?(R()<.5?-1:1)*Math.PI/2+(R()-.5)*1.4:R()*TAU)-.35,s=S*(.15+R()*.9);add(cx,cy,Math.cos(a)*s,Math.sin(a)*s,{l:1.2+R()*1.3,r:.6+R()*2,c:[GOLD,CORAL,WHITE,[255,170,90],TEAL][i%5],drag:.35,trail:.04})}
+      }
+      g.fillStyle=rgba([255,220,180],.55*Math.exp(-k*6));g.fillRect(0,0,W,H);
+      glow(cx,cy,S*lerp(.55,.15,eo(k/1)),[255,160,90],.9*(1-cl(k/1.6))+.1,.2);
+      const ringA=cl((k-.4)/.6)*(1-cl((k-1.9)/.5)),rx=S*.2,ry=S*.05,N=90;
+      const dots=(front)=>{for(let i=0;i<N;i++){const a=i/N*TAU+k*1.3,y=Math.sin(a);if((y>0)!==front)continue;g.fillStyle=rgba(i%3?GOLD:[220,200,180],ringA*(.4+.6*((i*37)%10)/10));g.beginPath();g.arc(cx+Math.cos(a)*rx,cy+y*ry,1+((i*13)%3)*.6,0,TAU);g.fill()}};
+      dots(false);
+      const heat=cl(k/1.8),wob=1+.2*Math.sin(k*22)*Math.exp(-k*3);
+      planet(cx,cy,S*.085,mix([255,240,200],[205,220,255],heat),mix([235,95,40],[90,80,170],heat),wob,1/wob);
+      glow(cx,cy,S*.13,mix([255,140,60],VIOLET,heat),.35*(1-heat*.6),.6);
+      dots(true);
+    }
+    stepParts(dt);label(t,1.8,VERD[1][0],TEAL);
+  },
+  // 2 · Comet: a bright comet sweeps across the sky with a long two-part tail, shedding dust
+  (t,dt)=>{
+    const pos=u=>{const e=eio(u/2.6);return[lerp(-S*.2,W+S*.2,e),lerp(H*.2,H*.6,e)-Math.sin(e*Math.PI)*H*.1]};
+    const[x,y]=pos(t),[px,py]=pos(t-.02),ang=Math.atan2(y-py,x-px)||0;
+    if(t<2.75){
+      const L=S*.45;
+      for(const[col,len,curve,wid,a]of[[BLUE,L,0,S*.018,.5],[GOLD,L*.75,.35,S*.03,.35]]){
+        for(let i=26;i>=1;i--){const f=i/26,d=len*f,bend=curve*d*f;
+          const tx=x-Math.cos(ang)*d+Math.sin(ang)*bend,ty=y-Math.sin(ang)*d-Math.cos(ang)*bend;
+          glow(tx,ty,wid*(1+f*2.5),col,a*(1-f)*.6,.1)}
+      }
+      glow(x,y,S*.09,BLUE,.6,.1);glow(x,y,S*.022,WHITE,1,.5);
+      for(let i=0;i<2;i++)if(R()<.8)add(x,y,-Math.cos(ang)*S*(.05+R()*.15)+(R()-.5)*S*.05,-Math.sin(ang)*S*(.05+R()*.15)+(R()-.5)*S*.05,{l:1+R()*.8,r:.5+R()*1.3,c:R()<.5?BLUE:GOLD,drag:.5});
+    }
+    stepParts(dt);label(t,1.3,VERD[2][0],CORAL);
+  },
+  // 3 · Meteor burns up: a fireball streaks down, breaks apart and fizzles out
+  (t,dt)=>{
+    const T=1.6,pos=u=>{const e=Math.max(0,u)/1.9*(.6+.4*Math.max(0,u)/1.9);return[lerp(W*.8,W*.36,e),lerp(-S*.08,H*.66,e)]};
+    const[x,y]=pos(t),[px,py]=pos(Math.max(0,t-.03)),ang=Math.atan2(y-py,x-px)||2;
+    const trail=(n,span,fn)=>{for(let i=n;i>=1;i--){const f=i/n,[hx,hy]=pos(Math.max(0,Math.min(t,T)-f*span));fn(hx,hy,f)}};
+    if(t<T){
+      trail(30,.5,(hx,hy,f)=>glow(hx,hy,S*(.01+f*.03),[255,140,60],.35*(1-f),.15));
+      glow(x,y,S*.06,[255,170,80],.95,.2);glow(x,y,S*.012,WHITE,1,.5);
+      if(R()<.8)add(x,y,(R()-.5)*S*.06,(R()-.5)*S*.06,{l:.5+R()*.4,r:.6+R()*1.2,c:GOLD,drag:.4});
+    }else{
+      const k=t-T;
+      if(once('break'))for(let i=0;i<8;i++){const a=ang+(R()-.5)*.8,s=S*(.12+R()*.3);mem['f'+i]={x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:S*(.004+R()*.008),l:.4+R()*.8}}
+      g.globalCompositeOperation='source-over';
+      trail(30,.5,(hx,hy,f)=>{g.fillStyle=rgba(GREY,.16*(1-f)*(1-cl(k/1.7)));g.beginPath();g.arc(hx+k*S*.02,hy-k*S*.01,S*(.008+f*.02)+k*S*.012,0,TAU);g.fill()});
+      g.globalCompositeOperation='lighter';
+      for(let i=0;i<8;i++){const f=mem['f'+i],a=1-cl(k/f.l);if(a<=0)continue;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=Math.pow(.4,dt);f.vy*=Math.pow(.4,dt);glow(f.x,f.y,f.r*6*a,[255,140,60],.8*a,.3);if(R()<.5*a)add(f.x,f.y,0,S*.05,{l:.6,r:.8,c:GOLD,drag:.5,gr:S*.2})}
+    }
+    stepParts(dt);label(t,1.7,VERD[3][0],GOLD);
+  },
+  // 4 · Way off: a grey moon drops, thuds, settles, then cracks down the middle and falls apart in two halves
+  (t,dt)=>{
+    const gy=H*.7,r=S*.1,cr=[[-.35,-.2,.18],[.3,.25,.14],[.1,-.45,.1],[-.2,.4,.08],[.45,-.3,.07]];
+    const ZZ=[[.04,-1.08],[-.13,-.62],[.11,-.22],[-.09,.18],[.13,.58],[-.02,1.08]];
+    g.strokeStyle=rgba(GREY,.25);g.lineWidth=1.5;g.beginPath();g.moveTo(W*.15,gy);g.lineTo(W*.85,gy);g.stroke();
+    const t1=.8,t2=1.25,tc=1.55,ts=2.15;
+    let x=cx,y=gy-r,sx=1,sy=1;
+    if(t<t1){const e=ei(t/t1);y=lerp(-r*1.5,gy-r,e);sx=1-.12*e;sy=1+.16*e}
+    else if(t<t2){const k=(t-t1)/(t2-t1),hop=Math.sin(k*Math.PI)*r*.3,sq=Math.exp(-k*6);sx=1+.4*sq;sy=1-.32*sq;y=gy-r*sy-hop}
+    else{const k=t-t2,w=Math.sin(k*18)*Math.exp(-k*6)*.06;sx=1+w;sy=1-w;y=gy-r*sy}
+    if(t>tc&&t<ts)x+=Math.sin(t*90)*S*.004*(t-tc)/(ts-tc);
+    const dust=(px,n,sp,up)=>{for(let i=0;i<n;i++){const s=R()<.5?-1:1;add(px,gy-2,s*S*(.04+R()*sp),-S*(.02+R()*up),{l:1+R()*.8,r:S*(.006+R()*.012),c:[122,127,153],drag:.25,gr:S*.15,a:.7})}};
+    if(t>=t1&&once('thud'))dust(x,24,.3,.08);
+    if(t>=ts&&once('split')){dust(x,18,.18,.12);for(let i=0;i<10;i++)add(x+(R()-.5)*r*.3,gy-r*(.3+R()*1.2),(R()-.5)*S*.25,-S*(.05+R()*.2),{l:1.2+R()*.6,r:S*(.004+R()*.006),c:[170,175,200],drag:.6,gr:S*.5})}
+    const zzPath=(ox,oy)=>{g.moveTo(ox+ZZ[0][0]*r,oy+ZZ[0][1]*r);for(const[a,b]of ZZ.slice(1))g.lineTo(ox+a*r,oy+b*r)};
+    g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,gy+2,r*sx*1.05*(1+.5*eo((t-ts)/.7)),r*.12,0,0,TAU);g.fill();
+    if(t<ts){
+      planet(x,y,r,[205,209,228],[84,90,120],sx,sy,cr);
+      if(t>tc){
+        // the crack spreads from the top down
+        const f=cl((t-tc)/(ts-tc-.08)),segs=ZZ.length-1,upto=f*segs;
+        g.strokeStyle='rgba(28,30,46,.95)';g.lineWidth=Math.max(1.5,S*.005);g.lineJoin='round';g.beginPath();g.moveTo(x+ZZ[0][0]*r,y+ZZ[0][1]*r);
+        for(let i=1;i<=Math.ceil(upto);i++){const[a0,b0]=ZZ[i-1],[a1,b1]=ZZ[i],u=Math.min(1,upto-(i-1));g.lineTo(x+lerp(a0,a1,u)*r,y+lerp(b0,b1,u)*r)}
+        g.stroke();
+      }
+    }else{
+      const open=eo((t-ts)/.75);
+      for(const side of[-1,1]){
+        g.save();
+        const px=x+side*r*.55;g.translate(px+side*open*r*.3,gy);g.rotate(side*open*.38);g.translate(-px,-gy);
+        g.beginPath();zzPath(x,y);g.lineTo(x+side*r*1.4,y+r*1.1);g.lineTo(x+side*r*1.4,y-r*1.1);g.closePath();g.clip();
+        planet(x,y,r,[205,209,228],[84,90,120],1,1,cr);
+        g.strokeStyle='rgba(40,42,60,.9)';g.lineWidth=S*.012;g.beginPath();zzPath(x,y);g.stroke();
+        g.restore();
+      }
+    }
+    stepParts(dt);label(t,1.5,VERD[4][0],[200,206,230]);
+  },
+  // 5 · Exact year, Crab version: the star detonates and its debris dissolves into the real Crab Nebula
+  (t,dt)=>{
+    const B=1.05;
+    if(t<B){
+      const pre=t/B,r=lerp(S*.012,S*.03,ei(pre))*(t>B-.18?lerp(1,.3,(t-(B-.18))/.18):1);
+      glow(cx,cy,r*6+Math.sin(t*40)*pre*r,GOLD,.35+pre*.5,.15);
+      glow(cx,cy,r*2,BLUE,1,.4);
+    }
+    if(t>=B&&once('boom')){
+      for(let i=0;i<260;i++){const a=R()*TAU,s=S*(.25+R()*1.4);add(cx,cy,Math.cos(a)*s,Math.sin(a)*s,{l:1.6+R()*1.1,r:.6+R()*1.6,c:[WHITE,BLUE,TEAL,GOLD,CORAL][i%5],drag:.45,trail:.045})}
+      const Dm=Math.ceil(Math.min(S*1.15,Math.max(W,H)*.9));
+      mem.oc=document.createElement('canvas');mem.oc.width=mem.oc.height=Math.ceil(Dm*dpr);mem.Dm=Dm;
+    }
+    if(t>=B){
+      const k=t-B;
+      // the real remnant, revealed from the center outward as the debris expands
+      if(CRAB.complete&&CRAB.naturalWidth){
+        const reveal=eo((k-.1)/1.7),a=cl((k-.05)/.9);
+        if(a>0){
+          const oc=mem.oc,o=oc.getContext('2d'),Dp=oc.width,iw=CRAB.naturalWidth,ih=CRAB.naturalHeight,sc=Math.max(Dp/iw,Dp/ih)*1.05;
+          o.globalCompositeOperation='source-over';o.clearRect(0,0,Dp,Dp);
+          o.drawImage(CRAB,(Dp-iw*sc)/2,(Dp-ih*sc)/2,iw*sc,ih*sc);
+          o.globalCompositeOperation='destination-in';
+          const R0=Dp/2,m=o.createRadialGradient(Dp/2,Dp/2,0,Dp/2,Dp/2,Math.max(1,R0*reveal));
+          m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(.62,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');
+          o.fillStyle=m;o.fillRect(0,0,Dp,Dp);
+          const z=mem.Dm*(1+.07*k);
+          g.save();g.globalCompositeOperation='source-over';g.globalAlpha=a;g.drawImage(oc,cx-z/2,cy-z/2,z,z);g.restore();
+        }
+      }
+      g.fillStyle=rgba([225,235,255],.9*Math.exp(-k*5));g.fillRect(0,0,W,H);
+      ring(cx,cy,eo(k/1.8)*S*1.1,8*(1-k/1.8),TEAL,.9*(1-k/1.8));
+      ring(cx,cy,eo((k-.15)/2)*S*.8,5*(1-k/2),CORAL,.7*(1-(k-.15)/2));
+      glow(cx,cy,S*lerp(.5,.06,eo(k/.6)),BLUE,.9*(1-cl(k/1.4)),.25);
+      const pulse=.6+.4*Math.sin(k*18);
+      glow(cx,cy,S*.02*pulse,WHITE,.8*(1-cl((k-1.5)/1)),.5);
+    }
+    stepParts(dt);
+    // a dark band so the words stay readable over the photo
+    const by=H*.84,fs=cl(S*.075,30,60);
+    g.save();g.globalCompositeOperation='source-over';
+    const bandA=.75*cl((t-2)/.5),bd=g.createLinearGradient(0,by-fs*1.6,0,H);bd.addColorStop(0,'rgba(4,6,20,0)');bd.addColorStop(.35,`rgba(4,6,20,${bandA})`);bd.addColorStop(1,`rgba(4,6,20,${bandA})`);
+    g.fillStyle=bd;g.fillRect(0,by-fs*1.6,W,H-(by-fs*1.6));g.restore();
+    label(t,2.1,VERD[0][0],TEAL);
+    const ca=cl((t-2.7)/.5);
+    if(ca>0){g.save();g.globalCompositeOperation='source-over';g.globalAlpha=ca;g.textAlign='center';g.textBaseline='middle';
+      g.fillStyle='rgba(232,236,255,.92)';g.font=`500 ${cl(S*.024,13,17)}px Inter, system-ui, sans-serif`;
+      g.fillText('Crab Nebula: what’s left of the supernova recorded in 1054',cx,by+fs*.85);
+      g.fillStyle='rgba(232,236,255,.4)';g.font=`400 ${cl(S*.016,9.5,11)}px Inter, system-ui, sans-serif`;
+      g.fillText('Image: NASA, ESA, CSA, STScI, T. Temim (Princeton University)',cx,by+fs*.85+cl(S*.032,18,24));
+      g.restore()}
+  }];
+
+  let t0=0,last=0,end=false;const born=performance.now();
+  const finish=()=>{if(end)return;end=true;c.style.transition='opacity .35s';c.style.opacity=0;setTimeout(()=>{c.remove();done()},300);removeEventListener('keydown',skip);};
+  // Ignore the first moment so the Enter that locked in the guess can't skip the scene
+  const skip=ev=>{if(performance.now()-born<700||ev.repeat)return;if(ev.type==='keydown'&&!['Enter',' ','Escape'].includes(ev.key))return;ev.preventDefault?.();finish()};
+  c.addEventListener('pointerdown',skip);addEventListener('keydown',skip);
+  const frame=ts=>{
+    if(end)return;
+    if(!t0)t0=last=ts;
+    const t=(ts-t0)/1000*SPD,dt=Math.min(.05,(ts-last)/1000)*SPD;last=ts;
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;
+    g.fillStyle=`rgba(4,6,20,${.95*cl(t/.35)})`;g.clearRect(0,0,W,H);g.fillRect(0,0,W,H);
+    for(const s of stars){g.fillStyle=`rgba(255,255,255,${s.a*(.6+.4*Math.sin(t*s.f+s.p))*cl(t/.5)})`;g.beginPath();g.arc(s.x,s.y,s.r,0,TAU);g.fill()}
+    g.globalCompositeOperation=vi===4?'source-over':'lighter';
+    scenes[vi](t,dt);
+    g.globalCompositeOperation='source-over';
+    g.fillStyle=`rgba(255,255,255,${.35*cl(t/1)})`;g.font='13px Inter, system-ui, sans-serif';g.textAlign='center';g.fillText('Tap to skip',cx,H-24);
+    if(t>=D)finish();else requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Year of discovery ---------- */
+// Close range by era: recent dates are better known, so the window is tighter
+const win=y=>y>=1950?5:y>=1900?8:y>=1800?10:15;
+const off=(g,e)=>Math.min(...[e.y,e.x].filter(Boolean).map(y=>Math.abs(g-y)));
+// Exact 100 · inside the window 95 down to 75 · beyond it, fades toward 0
+function pts(g,e){
+  const d=off(g,e),w=win(e.y);
+  if(d===0)return 100;
+  if(d<=w)return Math.round(95-20*(d-1)/(w-1));
+  return Math.round(70*Math.exp(-(d-w)/(2.5*w)));
+}
+const VERD=[['Exact year',4],['So close',3],['Nearly there',2],['Not quite',1],['Way off',0]];
+// Rank by years off: exact · within the era's window · within 2.5× it · within 50 years · 50+ years
+const verd=(g,e)=>{const d=off(g,e),w=win(e.y);return d===0?0:d<=w?1:d<=2.5*w?2:d<=50?3:4};
+function newYr(daily){
+  if(daily){const s=S.yr[KEY]||{a:[]};yg={daily:true,ev:dailyEv,a:s.a}}
+  else{yg={daily:false,ev:shuf(idx(E.length),Math.floor(Math.random()*1e9)).slice(0,5),a:[]}}
+  yg.show=false;renderYr();
+}
+const pos=y=>((Math.min(Math.max(y,YMIN),YMAX)-YMIN)/(YMAX-YMIN)*100).toFixed(2)+'%';
+function renderYr(){
+  const n=yg.a.length,body=$('#y-body');
+  const total=yg.a.reduce((s,g,k)=>s+pts(g,E[yg.ev[k]]),0);
+  $('#y-status').textContent=(yg.daily?'Today’s set':'Random set')+` · score ${total} of ${yg.ev.length*100}`;
+  const dots=`<div class="dots">${yg.ev.map((_,k)=>`<i class="${k<n?'d':''}"></i>`).join('')}</div>`;
+  if(yg.show){
+    const k=n-1,e=E[yg.ev[k]],g=yg.a[k],p=pts(g,e),d=off(g,e),diff=g-e.y,vi=verd(g,e),[vt,vb]=VERD[vi];
+    const lo=Math.min(g,e.y),hi=Math.max(g,e.y);
+    body.className=yg.anim?'anim':'';yg.anim=false;
+    body.innerHTML=`${dots}<div class="status">Moment ${k+1} of ${yg.ev.length}</div><div class="event">${esc(e.e)}</div>
+      <div class="verdict v${vi}" role="status"><span class="bars">${[0,1,2,3].map(i=>`<i class="${i<vb?'on':''}"></i>`).join('')}</span>${vt}</div>
+      <div class="scale">${d?`<span class="gap" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></span>`:''}<span class="m a" style="left:${pos(e.y)}">${e.y}</span>${g!==e.y?(Math.abs(g-e.y)<(YMAX-YMIN)*.06?`<span class="m g near" style="left:${pos(g)}" title="Your guess: ${g}"></span>`:`<span class="m g" style="left:${pos(g)}">you</span>`):''}</div>
+      <div class="ticks" style="position:relative;height:20px">${[YMIN,1600,1700,1800,1900,2000].map(y=>`<span style="position:absolute;left:${pos(y)};transform:translateX(${y===YMIN?0:-50}%)">${y}</span>`).join('')}</div>
+      <div class="yrest">
+      <div class="row" style="align-items:baseline;gap:18px;margin-top:14px"><span class="big">${e.y}</span><span>You said ${g}${d?` · ${Math.abs(diff)} ${Math.abs(diff)===1?'year':'years'} ${diff<0?'early':'late'}`:' · exact'}</span><span class="pill">+${p} points</span></div>
+      <p class="yhint">Close range for this era: within ${win(e.y)} years.</p>
+      <p>${esc(e.f)}</p>
+      <button class="btn" id="y-next">${n<yg.ev.length?'Next moment':'See your timeline'}</button></div>`;
+    $('#y-next').onclick=()=>{yg.show=false;renderYr()};
+    $('#y-next').focus({preventScroll:true});
+    return;
+  }
+  body.className='';
+  if(n>=yg.ev.length){
+    const rows=yg.ev.map((ei,k)=>({e:E[ei],g:yg.a[k]})).sort((a,b)=>a.e.y-b.e.y);
+    body.innerHTML=`${dots}<div class="row" style="align-items:baseline;gap:14px"><span class="big" id="y-total">${total}</span><span>out of ${yg.ev.length*100}</span></div>
+      <div class="sbar" role="img" aria-label="${total} of ${yg.ev.length*100} points"><i></i></div>
+      <p class="status" style="margin-top:14px">Here are today’s five moments in order.</p>
+      <ol class="tl">${rows.map(r=>`<li><b>${r.e.y}</b>${esc(r.e.e)}<br><small>You said ${r.g} · +${pts(r.g,r.e)}</small></li>`).join('')}</ol>
+      <div class="row" style="margin-top:8px"><button class="btn" id="y-share">Copy result</button><button class="btn ghost" id="y-more">Play a random set</button></div><div class="toast" id="y-toast"></div>`;
+    $('#y-share').onclick=()=>{
+      const bar=yg.a.map((g,k)=>{const v=verd(g,E[yg.ev[k]]);return v<=1?'🟩':v===2?'🟧':'⬛'}).join('');
+      navigator.clipboard.writeText(`Daily astronomy · years ${yg.daily?KEY:'(random)'} · ${total}/${yg.ev.length*100}\n${bar}`).then(()=>$('#y-toast').textContent='Copied.',()=>$('#y-toast').textContent='Copy was blocked here.');
+    };
+    $('#y-more').onclick=()=>newYr(false);
+    // Fill the bar and count the total up together
+    const fill=body.querySelector('.sbar i'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width=(total/(yg.ev.length*100)*100)+'%'));
+    if(!still){const tEl=$('#y-total'),t0=performance.now(),dur=1100;tEl.textContent=0;
+      const tick=now=>{const f=Math.min(1,(now-t0)/dur);tEl.textContent=Math.round(total*(1-Math.pow(1-f,3)));if(f<1&&tEl.isConnected)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+    return;
+  }
+  const e=E[yg.ev[n]];
+  body.innerHTML=`${dots}<div class="status">Moment ${n+1} of ${yg.ev.length}</div><div class="event">${esc(e.e)}</div>
+    <form class="yr" id="y-form" novalidate><input id="y-num" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="Year" aria-describedby="y-hint"><button class="btn">Lock it in</button></form>
+    <p class="yhint" id="y-hint">Type a year from ${YMIN} to ${YMAX}.</p>`;
+  const nm=$('#y-num'),hint=$('#y-hint');
+  nm.focus({preventScroll:true});
+  nm.oninput=()=>{nm.value=nm.value.replace(/\D/g,'').slice(0,4);nm.removeAttribute('aria-invalid');hint.className='yhint';hint.textContent=`Type a year from ${YMIN} to ${YMAX}.`};
+  $('#y-form').onsubmit=ev=>{
+    ev.preventDefault();
+    const g=+nm.value;
+    if(!nm.value||g<YMIN||g>YMAX){nm.setAttribute('aria-invalid','true');hint.className='yhint err';hint.textContent=`Enter a year between ${YMIN} and ${YMAX}.`;nm.focus();return}
+    yg.a.push(g);yg.show=true;yg.anim=true;
+    learn(`${e.y}: ${e.e}`,e.f,verd(g,e)<=1,true);
+    if(yg.daily){S.yr[KEY]={a:yg.a};save()}
+    nm.blur();nm.disabled=true;$('#y-form button').disabled=true;
+    // The answer stays hidden until the scene finishes (or is skipped)
+    scene(verd(g,e),()=>{renderYr();renderNotes()});
+  };
+}
+$('#y-daily').onclick=()=>newYr(true);
+// Enter moves on to the next moment from the result screen
+addEventListener('keydown',ev=>{
+  if(ev.key!=='Enter'||ev.repeat||$('#p-year').hidden||document.querySelector('.scene'))return;
+  const nx=$('#y-next'),a=document.activeElement;
+  if(!nx||a===nx||(a&&/^(INPUT|BUTTON|A|TEXTAREA)$/.test(a.tagName)))return;
+  ev.preventDefault();nx.click();
+});
+$('#y-rand').onclick=()=>newYr(false);
+
+/* ---------- tabs, sky, boot ---------- */
+function route(){
+  const m=location.hash==='#year'?'year':'object';
+  for(const k of['object','year']){$('#p-'+k).hidden=k!==m;if(k===m)$('#t-'+k).setAttribute('aria-current','page');else $('#t-'+k).removeAttribute('aria-current')}
+}
+window.addEventListener('hashchange',route);
+{
+  const r=rng(3);let s='';
+  for(let i=0;i<120;i++){const x=(r()*100).toFixed(2),y=(r()*100).toFixed(2),rad=(r()*1.2+.3).toFixed(2),o=(r()*.6+.25).toFixed(2);s+=`<circle cx="${x}%" cy="${y}%" r="${rad}" fill="#fff" opacity="${o}"/>`}
+  $('#sky').innerHTML=s;
+}
+$('#today').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+function start(d){
+  if(d&&d.og)og=d.og;else newObj(true);
+  if(d&&d.yg)yg=d.yg;else newYr(true);
+  renderObj();renderYr();renderNotes();route();
+  $('#streak').textContent=streak();
+}
+window.claude?.hot?.snapshot?.(()=>({og,yg}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
