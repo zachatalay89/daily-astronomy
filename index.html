@@ -691,8 +691,8 @@ function scene(vi,done){
   const lerp=(a,b,t)=>a+(b-a)*t,mix=(a,b,t)=>a.map((v,i)=>Math.round(lerp(v,b[i],cl(t))));
   const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${cl(a)})`;
   const WHITE=[255,255,255],BLUE=[185,204,255],TEAL=[47,209,189],CORAL=[255,138,107],GOLD=[255,210,122],VIOLET=[150,120,255],GREY=[150,156,184];
-  // Scenes are choreographed on these lengths, then played a little faster so each ends half a second sooner
-  const D=[4,3.6,3.2,3.2,3.8,5.4][vi],SPD=D/(D-.5);
+  // Scenes are choreographed on these lengths, then played faster so each ends 0.8 s sooner
+  const D=[4,3.6,3.4,3.2,3.8,5.4][vi],SPD=D/(D-.8);
   const stars=Array.from({length:Math.round(W*H/5000)},()=>({x:R()*W,y:R()*H,r:R()*1.2+.3,a:R()*.6+.2,f:R()*6+2,p:R()*TAU}));
   const parts=[];
   const add=(x,y,vx,vy,o)=>parts.push(Object.assign({x,y,vx,vy,t:0,l:1.5,r:1.5,c:WHITE,drag:.5,gr:0,trail:0},o));
@@ -776,21 +776,37 @@ function scene(vi,done){
     }
     stepParts(dt);label(t,1.8,VERD[1][0],TEAL);
   },
-  // 2 · Comet: a bright comet sweeps across the sky with a long two-part tail, shedding dust
+  // 2 · Near miss: a comet swings around a planet on a real parabolic orbit, skims past its atmosphere and flies off
   (t,dt)=>{
-    const pos=u=>{const e=eio(u/2.6);return[lerp(-S*.2,W+S*.2,e),lerp(H*.2,H*.6,e)-Math.sin(e*Math.PI)*H*.1]};
-    const[x,y]=pos(t),[px,py]=pos(t-.02),ang=Math.atan2(y-py,x-px)||0;
-    if(t<2.75){
-      const L=S*.45;
-      for(const[col,len,curve,wid,a]of[[BLUE,L,0,S*.018,.5],[GOLD,L*.75,.35,S*.03,.35]]){
-        for(let i=26;i>=1;i--){const f=i/26,d=len*f,bend=curve*d*f;
-          const tx=x-Math.cos(ang)*d+Math.sin(ang)*bend,ty=y-Math.sin(ang)*d-Math.cos(ang)*bend;
-          glow(tx,ty,wid*(1+f*2.5),col,a*(1-f)*.6,.1)}
+    const pr=S*.1,Px=cx,Py=cy-S*.05,q=pr*1.75,phi=Math.PI/2,TM=7.2,T1=2.8;
+    // Barker's equation: tan(θ/2)=D with D+D³/3 proportional to time, so the comet speeds up near the planet
+    const at=u=>{const tau=lerp(-TM,TM,u);let D=Math.cbrt(3*tau);for(let k=0;k<6;k++)D-=(D+D*D*D/3-tau)/(1+D*D);
+      const th=2*Math.atan(D),r=2*q/(1+Math.cos(th)),lx=r*Math.cos(th),ly=r*Math.sin(th);
+      return[Px+lx*Math.cos(phi)-ly*Math.sin(phi),Py+lx*Math.sin(phi)+ly*Math.cos(phi),r]};
+    const u=t/T1,[x,y,r]=at(u),near=Math.exp(-Math.pow((u-.5)/.07,2));
+    // the planet: an ocean world with a thin atmosphere that lights up as the comet skims by
+    const pa=cl(t/.4);
+    glow(Px,Py,pr*1.9,[80,150,255],.18*pa+.35*near,.45);
+    g.save();g.globalCompositeOperation='source-over';g.globalAlpha=pa;
+    planet(Px,Py,pr,[120,190,255],[18,52,120]);
+    g.beginPath();g.arc(Px,Py,pr,0,TAU);g.clip();
+    // soft cloud bands, then a night side so it reads as a lit globe
+    g.fillStyle='rgba(255,255,255,.1)';for(const[oy,h,w]of[[-.45,.09,.7],[-.1,.06,.9],[.3,.08,.8]]){g.beginPath();g.ellipse(Px+(t*.04-.1)*pr,Py+oy*pr,w*pr,h*pr,-.12,0,TAU);g.fill()}
+    const sh=g.createRadialGradient(Px-pr*.55,Py-pr*.55,pr*.6,Px-pr*.2,Py-pr*.2,pr*1.7);sh.addColorStop(0,'rgba(4,6,20,0)');sh.addColorStop(1,'rgba(4,6,20,.85)');g.fillStyle=sh;g.fillRect(Px-pr,Py-pr,pr*2,pr*2);
+    g.restore();
+    ring(Px,Py,pr*1.03,S*.005,[140,200,255],(.25+.65*near)*pa);
+    if(u<1.05){
+      // tail: a tapered ribbon along the path it just flew, blue ion tail inside a wider golden dust tail
+      const N=34,lag=.16,pts=[];for(let i=0;i<=N;i++){const[px,py]=at(u-lag*i/N);pts.push([px,py])}
+      const fade=cl((1.05-u)/.12);
+      for(const[col,w0,al]of[[GOLD,S*.038,.14],[BLUE,S*.02,.3]]){
+        for(let i=0;i<N;i++){const f=i/N,[x1,y1]=pts[i],[x2,y2]=pts[i+1],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,w1=w0*(1-f*.85),w2=w0*(1-(f+1/N)*.85);
+          g.fillStyle=rgba(col,al*(1-f)*fade*cl(t/.2));g.beginPath();g.moveTo(x1+nx*w1,y1+ny*w1);g.lineTo(x2+nx*w2,y2+ny*w2);g.lineTo(x2-nx*w2,y2-ny*w2);g.lineTo(x1-nx*w1,y1-ny*w1);g.fill()}
       }
-      glow(x,y,S*.09,BLUE,.6,.1);glow(x,y,S*.022,WHITE,1,.5);
-      for(let i=0;i<2;i++)if(R()<.8)add(x,y,-Math.cos(ang)*S*(.05+R()*.15)+(R()-.5)*S*.05,-Math.sin(ang)*S*(.05+R()*.15)+(R()-.5)*S*.05,{l:1+R()*.8,r:.5+R()*1.3,c:R()<.5?BLUE:GOLD,drag:.5});
+      glow(x,y,S*(.07+.05*near),BLUE,.55*fade,.12);glow(x,y,S*.018,WHITE,fade,.55);
+      if(R()<.2+near*.8)add(x,y,(R()-.5)*S*.1,(R()-.5)*S*.1,{l:.5+R()*.5,r:.5+R()*1.1,c:R()<.5?BLUE:GOLD,drag:.4,a:.7});
     }
-    stepParts(dt);label(t,1.3,VERD[2][0],CORAL);
+    stepParts(dt);label(t,1.45,VERD[2][0],CORAL);
   },
   // 3 · Meteor burns up: a fireball streaks down, breaks apart and fizzles out
   (t,dt)=>{
