@@ -131,7 +131,8 @@ details.key dt{color:var(--ink);font-weight:600}details.key dd{margin:0}
 .verdict .bars i{width:6px;height:16px;border-radius:2px;background:currentColor;opacity:.22}
 .verdict .bars i.on{opacity:1}
 #y-body{position:relative}
-.scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:50;cursor:pointer;touch-action:none}
+.panel{position:relative}
+.scene{position:absolute;left:0;width:100%;border-radius:var(--r);z-index:5;cursor:pointer;touch-action:none}
 .scale .gap{position:absolute;bottom:6px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--near),var(--hit));opacity:.55}
 @media(prefers-reduced-motion:no-preference){
 .anim .verdict{animation:vpop .42s cubic-bezier(.2,1.6,.4,1) both}
@@ -696,9 +697,11 @@ const CRAB=new Image();CRAB.src='crab.jpg';
 function scene(vi,done){
   if(vi===0)vi=5; // Exact year plays the Crab Nebula version
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
-  const W=innerWidth,H=innerHeight,dpr=Math.min(2,window.devicePixelRatio||1),S=Math.min(W,H),cx=W/2,cy=H*.45;
-  const c=document.createElement('canvas');c.className='scene';c.width=W*dpr;c.height=H*dpr;
-  c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  // Scenes play inside the game card, over the part of it that's on screen, so the title and tabs stay visible
+  const host=$('#p-year'),rect=host.getBoundingClientRect(),top=Math.max(0,-rect.top),bot=Math.min(rect.height,innerHeight-rect.top);
+  const W=rect.width,H=Math.max(220,bot-top),dpr=Math.min(2,window.devicePixelRatio||1),S=Math.min(W,H),cx=W/2,cy=H*.45;
+  const c=document.createElement('canvas');c.className='scene';c.width=W*dpr;c.height=H*dpr;c.style.top=top+'px';c.style.height=H+'px';
+  c.setAttribute('aria-hidden','true');host.appendChild(c);
   const g=c.getContext('2d');g.scale(dpr,dpr);
   const R=Math.random,TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
   const eo=t=>1-Math.pow(1-cl(t),3),ei=t=>Math.pow(cl(t),2),eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
@@ -728,13 +731,17 @@ function scene(vi,done){
       else{g.fillStyle=rgba(p.c,a);g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill()}
     }
   };
-  const label=(t,t1,text,col)=>{
-    const a=cl((t-t1)/.4),fs=cl(S*.075,30,60);
+  // Text layout that still fits when the card is short: the rank sits near the bottom, with room for a caption under it
+  const LFS=cl(S*.1,26,56),CAP=cl(S*.05,13,16),CR=cl(S*.035,10,11);
+  const LY=(cap=false)=>Math.min(H*.84,H-LFS*.6-(cap?CAP*1.4+CR*1.6+8:12));
+  const fitFont=(txt,wt,px,fam)=>{g.font=`${wt} ${px}px ${fam}`;const w=g.measureText(txt).width;if(w>W-28){px=Math.max(8,px*(W-28)/w);g.font=`${wt} ${px}px ${fam}`}return px};
+  const label=(t,t1,text,col,y=LY())=>{
+    const a=cl((t-t1)/.4),fs=LFS;
     if(a<=0)return;
     g.save();g.globalCompositeOperation='source-over';g.globalAlpha=a;
     g.font=`700 ${fs}px "Inter Tight", Inter, system-ui, sans-serif`;g.textAlign='center';g.textBaseline='middle';
     g.shadowColor=rgba(col,.8);g.shadowBlur=24;g.fillStyle=rgba(col,1);
-    g.fillText(text,cx,H*.84+(1-eo(a))*12);
+    g.fillText(text,cx,y+(1-eo(a))*12);
     g.restore();
   };
   let mem={},hist=[];
@@ -918,17 +925,18 @@ function scene(vi,done){
     }
     stepParts(dt);
     // a dark band so the words stay readable over the photo
-    const by=H*.84,fs=cl(S*.075,30,60);
+    const by=LY(true),fs=LFS;
     g.save();g.globalCompositeOperation='source-over';
     const bandA=.75*cl((t-2)/.5),bd=g.createLinearGradient(0,by-fs*1.6,0,H);bd.addColorStop(0,'rgba(4,6,20,0)');bd.addColorStop(.35,`rgba(4,6,20,${bandA})`);bd.addColorStop(1,`rgba(4,6,20,${bandA})`);
     g.fillStyle=bd;g.fillRect(0,by-fs*1.6,W,H-(by-fs*1.6));g.restore();
-    label(t,2.1,VERD[0][0],TEAL);
+    label(t,2.1,VERD[0][0],TEAL,by);
     const ca=cl((t-2.7)/.5);
     if(ca>0){g.save();g.globalCompositeOperation='source-over';g.globalAlpha=ca;g.textAlign='center';g.textBaseline='middle';
-      g.fillStyle='rgba(232,236,255,.92)';g.font=`500 ${cl(S*.024,13,17)}px Inter, system-ui, sans-serif`;
-      g.fillText('Crab Nebula: what’s left of the supernova recorded in 1054',cx,by+fs*.85);
-      g.fillStyle='rgba(232,236,255,.4)';g.font=`400 ${cl(S*.016,9.5,11)}px Inter, system-ui, sans-serif`;
-      g.fillText('Image: NASA, ESA, CSA, STScI, T. Temim (Princeton University)',cx,by+fs*.85+cl(S*.032,18,24));
+      const t1='Crab Nebula: what’s left of the supernova recorded in 1054',t2='Image: NASA, ESA, CSA, STScI, T. Temim (Princeton University)';
+      g.fillStyle='rgba(232,236,255,.92)';const p1=fitFont(t1,500,CAP,'Inter, system-ui, sans-serif');
+      const y1=by+fs*.6+p1*.9;g.fillText(t1,cx,y1);
+      g.fillStyle='rgba(232,236,255,.4)';fitFont(t2,400,CR,'Inter, system-ui, sans-serif');
+      g.fillText(t2,cx,y1+p1*.7+CR*1.1);
       g.restore()}
   }];
 
@@ -947,7 +955,7 @@ function scene(vi,done){
     g.globalCompositeOperation=vi===4?'source-over':'lighter';
     scenes[vi](t,dt);
     g.globalCompositeOperation='source-over';
-    g.fillStyle=`rgba(255,255,255,${.35*cl(t/1)})`;g.font='13px Inter, system-ui, sans-serif';g.textAlign='center';g.fillText('Tap to skip',cx,H-24);
+    g.fillStyle=`rgba(255,255,255,${.35*cl(t/1)})`;g.font='12px Inter, system-ui, sans-serif';g.textAlign='right';g.textBaseline='top';g.fillText('Tap to skip',W-16,14);
     if(t>=D)finish();else requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
