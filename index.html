@@ -965,12 +965,12 @@ function scene(vi,done){
 // Close range by era: recent dates are better known, so the window is tighter
 const win=y=>y>=1950?5:y>=1900?8:y>=1800?10:15;
 const off=(g,e)=>Math.min(...[e.y,e.x].filter(Boolean).map(y=>Math.abs(g-y)));
-// Exact 100 · inside the window 95 down to 75 · beyond it, fades toward 0
+// Exact 100 · inside the window 98 down to 90 · beyond it, fades gently toward 0
 function pts(g,e){
   const d=off(g,e),w=win(e.y);
   if(d===0)return 100;
-  if(d<=w)return Math.round(95-20*(d-1)/(w-1));
-  return Math.round(70*Math.exp(-(d-w)/(2.5*w)));
+  if(d<=w)return Math.round(98-8*(d-1)/(w-1));
+  return Math.round(89*Math.exp(-(d-w-1)/(4*w)));
 }
 const VERD=[['Exact year',4],['In orbit',3],['Near miss',2],['Off course',1],['Lost in space',0]];
 // Rank by years off: exact · within the era's window · within 2.5× it · within 50 years · 50+ years
