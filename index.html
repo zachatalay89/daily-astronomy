@@ -522,11 +522,16 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const idx=n=>[...Array(n).keys()];
 const dailyObj=shuf(idx(O.length),7)[DAY%O.length];
-const dailyEv=shuf(idx(E.length),DAY).slice(0,5);
+// Year of discovery deals its daily sets like a deck: one shuffle covers floor(167/5) = 33 days with no repeats,
+// then the next cycle reshuffles
+const CYC=Math.floor(E.length/5),deck=shuf(idx(E.length),Math.floor(DAY/CYC)*7919+11);
+const dailyEvNew=deck.slice(5*(DAY%CYC),5*(DAY%CYC)+5),dailyEvOld=shuf(idx(E.length),DAY).slice(0,5);
 
 let S={};
 try{S=JSON.parse(localStorage.getItem('astro-daily-v1'))||{}}catch(e){}
-S.o2=S.o2||{};S.yr=S.yr||{};S.note=S.note||[];
+S.o2=S.o2||{};S.yr=S.yr||{};S.note=S.note||[];S.seen=S.seen||[];
+// A set already started under the old picker keeps its events, so saved answers still line up
+const dailyEv=S.yr[KEY]&&!S.yr[KEY].d&&S.yr[KEY].a?.length?dailyEvOld:dailyEvNew;
 const save=()=>{try{localStorage.setItem('astro-daily-v1',JSON.stringify(S))}catch(e){}};
 
 let og,yg;
@@ -964,7 +969,12 @@ const VERD=[['Exact year',4],['So close',3],['Nearly there',2],['Not quite',1],[
 const verd=(g,e)=>{const d=off(g,e),w=win(e.y);return d===0?0:d<=w?1:d<=2.5*w?2:d<=50?3:4};
 function newYr(daily){
   if(daily){const s=S.yr[KEY]||{a:[]};yg={daily:true,ev:dailyEv,a:s.a}}
-  else{yg={daily:false,ev:shuf(idx(E.length),Math.floor(Math.random()*1e9)).slice(0,5),a:[]}}
+  else{
+    // Random sets draw from events you haven't answered yet (never today's daily set); once fewer than 5 are left, start a fresh round
+    const seen=new Set(S.seen),fresh=idx(E.length).filter(i=>!dailyEv.includes(i)&&!seen.has(E[i].e));
+    const pool=fresh.length>=5?fresh:(S.seen=[],save(),idx(E.length).filter(i=>!dailyEv.includes(i)));
+    yg={daily:false,ev:shuf(pool,Math.floor(Math.random()*1e9)).slice(0,5),a:[]};
+  }
   yg.show=false;renderYr();
 }
 const pos=y=>((Math.min(Math.max(y,YMIN),YMAX)-YMIN)/(YMAX-YMIN)*100).toFixed(2)+'%';
@@ -1023,7 +1033,9 @@ function renderYr(){
     if(!nm.value||g<YMIN||g>YMAX){nm.setAttribute('aria-invalid','true');hint.className='yhint err';hint.textContent=`Enter a year between ${YMIN} and ${YMAX}.`;nm.focus();return}
     yg.a.push(g);yg.show=true;yg.anim=true;
     learn(`${e.y}: ${e.e}`,e.f,verd(g,e)<=1,true);
-    if(yg.daily){S.yr[KEY]={a:yg.a};save()}
+    if(!S.seen.includes(e.e))S.seen.push(e.e);
+    if(yg.daily)S.yr[KEY]={a:yg.a,d:dailyEv===dailyEvNew?1:0};
+    save();
     nm.blur();nm.disabled=true;$('#y-form button').disabled=true;
     // The answer stays hidden until the scene finishes (or is skipped)
     scene(verd(g,e),()=>{renderYr();renderNotes()});
