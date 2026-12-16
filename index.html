@@ -689,8 +689,8 @@ $('#o-daily').onclick=()=>newObj(true);
 $('#o-rand').onclick=()=>newObj(false);
 
 /* ---------- Reveal scenes: full-screen, played before the answer shows ----------
-   0 Exact year: supernova that becomes the Crab Nebula (scene 5) · 1 So close: planetary collision · 2 Nearly there: comet
-   3 Not quite: meteor · 4 Way off (50+ years): the moon cracks in half */
+   0 Exact year: supernova that becomes the Crab Nebula (scene 5) · 1 In orbit: planetary collision · 2 Near miss: comet
+   3 Off course: meteor · 4 Lost in space (50+ years): the moon cracks in half */
 // The Exact year scene ends on Webb's image of the Crab Nebula, so load it early
 const CRAB=new Image();CRAB.src='crab.jpg';
 function scene(vi,done){
@@ -841,7 +841,7 @@ function scene(vi,done){
     }
     stepParts(dt);label(t,1.7,VERD[3][0],GOLD);
   },
-  // 4 · Way off: a grey moon drops, thuds, settles, then cracks down the middle and falls apart in two halves
+  // 4 · Lost in space: a grey moon drops, thuds, settles, then cracks down the middle and falls apart in two halves
   (t,dt)=>{
     const gy=H*.7,r=S*.1,cr=[[-.35,-.2,.18],[.3,.25,.14],[.1,-.45,.1],[-.2,.4,.08],[.45,-.3,.07]];
     const ZZ=[[.04,-1.08],[-.13,-.62],[.11,-.22],[-.09,.18],[.13,.58],[-.02,1.08]];
@@ -964,7 +964,7 @@ function pts(g,e){
   if(d<=w)return Math.round(95-20*(d-1)/(w-1));
   return Math.round(70*Math.exp(-(d-w)/(2.5*w)));
 }
-const VERD=[['Exact year',4],['So close',3],['Nearly there',2],['Not quite',1],['Way off',0]];
+const VERD=[['Exact year',4],['In orbit',3],['Near miss',2],['Off course',1],['Lost in space',0]];
 // Rank by years off: exact · within the era's window · within 2.5× it · within 50 years · 50+ years
 const verd=(g,e)=>{const d=off(g,e),w=win(e.y);return d===0?0:d<=w?1:d<=2.5*w?2:d<=50?3:4};
 function newYr(daily){
