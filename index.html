@@ -1017,7 +1017,7 @@ function renderYr(){
       <ol class="tl">${rows.map(r=>`<li><b>${r.e.y}</b>${esc(r.e.e)}<br><small>You said ${r.g} · +${pts(r.g,r.e)}</small></li>`).join('')}</ol>
       <div class="row" style="margin-top:8px"><button class="btn" id="y-share">Copy result</button><button class="btn ghost" id="y-more">Play a random set</button></div><div class="toast" id="y-toast"></div>`;
     $('#y-share').onclick=()=>{
-      const bar=yg.a.map((g,k)=>{const v=verd(g,E[yg.ev[k]]);return v<=1?'🟩':v===2?'🟧':'⬛'}).join('');
+      const bar=yg.a.map((g,k)=>{const v=verd(g,E[yg.ev[k]]);return ['💥','🪐','☄️','🌑','🕳️'][v]}).join('');
       navigator.clipboard.writeText(`Daily astronomy · years ${yg.daily?KEY:'(random)'} · ${total}/${yg.ev.length*100}\n${bar}`).then(()=>$('#y-toast').textContent='Copied.',()=>$('#y-toast').textContent='Copy was blocked here.');
     };
     $('#y-more').onclick=()=>newYr(false);
